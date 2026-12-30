@@ -1,0 +1,1865 @@
+<!doctype html>
+<html lang="bn" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090b" />
+    <title>4kwallpaperzone — Ultra HD &amp; 4K Wallpapers</title>
+    <meta
+      name="description"
+      content="Ultra HD & 4K bilingual wallpaper gallery with procedural 4K art rendering, lock screen preview, favorites, and custom uploads."
+    />
+    <meta property="og:title" content="4kwallpaperzone — Ultra HD & 4K Wallpapers" />
+    <meta
+      property="og:description"
+      content="Ultra HD & 4K bilingual wallpaper gallery with procedural 4K art rendering, lock screen preview, favorites, and custom uploads."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --bg-surface: #ffffff;
+        --bg-muted: #f4f4f5;
+        --bg-input: #fafafa;
+        --bg-nav: rgba(255, 255, 255, 0.92);
+        --bg-header: rgba(255, 255, 255, 0.88);
+        --text: #18181b;
+        --text-strong: #09090b;
+        --text-muted: #71717a;
+        --text-soft: #52525b;
+        --border: #e4e4e7;
+        --border-subtle: rgba(228, 228, 231, 0.85);
+        --accent: #7c3aed;
+        --accent-light: #8b5cf6;
+        --accent-soft: rgba(139, 92, 246, 0.1);
+        --accent-text: #6d28d9;
+        --nav-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
+        --toast-bg: rgba(24, 24, 27, 0.95);
+        --toast-text: #ffffff;
+        --toast-border: rgba(255, 255, 255, 0.1);
+        --toast-icon: #34d399;
+        --emerald: #059669;
+        --rose: #f43f5e;
+        --amber: #f59e0b;
+        --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+
+      html.dark {
+        --bg: #09090b;
+        --bg-surface: #18181b;
+        --bg-muted: #18181b;
+        --bg-input: #09090b;
+        --bg-nav: rgba(9, 9, 11, 0.92);
+        --bg-header: rgba(9, 9, 11, 0.88);
+        --text: #f4f4f5;
+        --text-strong: #ffffff;
+        --text-muted: #a1a1aa;
+        --text-soft: #d4d4d8;
+        --border: #27272a;
+        --border-subtle: rgba(39, 39, 42, 0.88);
+        --accent: #7c3aed;
+        --accent-light: #a78bfa;
+        --accent-soft: rgba(139, 92, 246, 0.14);
+        --accent-text: #c4b5fd;
+        --nav-shadow: 0 -4px 24px rgba(0, 0, 0, 0.42);
+        --toast-bg: rgba(255, 255, 255, 0.96);
+        --toast-text: #09090b;
+        --toast-border: #e4e4e7;
+        --toast-icon: #059669;
+        --emerald: #34d399;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      button, input, select { font: inherit; color: inherit; }
+      button { cursor: pointer; background: none; border: none; padding: 0; }
+      button:focus-visible, input:focus-visible, select:focus-visible, article:focus-visible {
+        outline: 2px solid var(--accent-light);
+        outline-offset: 2px;
+      }
+
+      ::selection { background: #8b5cf6; color: #fff; }
+
+      .app-shell {
+        min-height: 100vh;
+        /* Space for fixed bottom navigation bar + mobile home-indicator safe area */
+        padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding-top: env(safe-area-inset-top, 0px);
+        background: var(--bg-header);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .header-inner {
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+        height: 3.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .brand-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        border-radius: 0.75rem;
+        flex-shrink: 0;
+      }
+      .brand-logo {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        background: linear-gradient(135deg, #7c3aed, #c026d3, #f59e0b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+        transition: transform 0.15s ease;
+      }
+      .brand-btn:hover .brand-logo { transform: scale(1.05); }
+      .brand-name {
+        font-weight: 800;
+        font-size: 1rem;
+        letter-spacing: -0.025em;
+        color: var(--text-strong);
+        white-space: nowrap;
+      }
+      @media (min-width: 640px) { .brand-name { font-size: 1.125rem; } }
+
+      .icon-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.75rem;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        color: var(--text-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: border-color 0.15s ease, transform 0.1s ease;
+      }
+      .icon-btn:hover { border-color: rgba(139, 92, 246, 0.5); }
+      .icon-btn:active { transform: scale(0.95); }
+
+      /* Filters */
+      .filters-wrap {
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 1rem 1rem 0;
+      }
+      .search-box { position: relative; }
+      .search-icon {
+        position: absolute;
+        left: 0.875rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #a1a1aa;
+        pointer-events: none;
+        display: flex;
+      }
+      .search-input {
+        width: 100%;
+        padding: 0.65rem 2.75rem 0.65rem 2.5rem;
+        font-size: 0.875rem;
+        border-radius: 0.75rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .search-input::placeholder { color: #a1a1aa; }
+      html.dark .search-input::placeholder { color: #71717a; }
+      .search-input:focus {
+        outline: none;
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35);
+      }
+      .search-clear {
+        position: absolute;
+        right: 0.375rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+      }
+      .search-clear:hover { color: var(--text-strong); }
+
+      .categories {
+        margin-top: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .categories::-webkit-scrollbar { display: none; }
+      .cat-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 0.5rem 0.875rem;
+        border-radius: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: var(--bg-muted);
+        color: var(--text-soft);
+        border: 1px solid var(--border-subtle);
+        transition: all 0.15s ease;
+      }
+      .cat-btn:hover { border-color: rgba(139, 92, 246, 0.45); }
+      .cat-btn:active { transform: scale(0.95); }
+      .cat-btn.active {
+        background: #7c3aed;
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 2px 10px rgba(124, 58, 237, 0.3);
+      }
+
+      /* Main Content */
+      .main-content {
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .section-title {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text-strong);
+      }
+      @media (min-width: 640px) { .section-title { font-size: 1.25rem; } }
+      .section-sub {
+        margin: 0.125rem 0 0;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+      .count-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Grid */
+      .wallpaper-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+      @media (min-width: 640px) { .wallpaper-grid { gap: 1rem; } }
+      @media (min-width: 768px) { .wallpaper-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+      .wp-card {
+        position: relative;
+        aspect-ratio: 9 / 15;
+        border-radius: 1rem;
+        overflow: hidden;
+        background: var(--bg-muted);
+        border: 1px solid var(--border-subtle);
+        cursor: pointer;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        transition: box-shadow 0.3s ease;
+      }
+      .wp-card:hover { box-shadow: 0 18px 36px rgba(139, 92, 246, 0.14); }
+      .wp-card canvas, .wp-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .wp-card:hover canvas, .wp-card:hover img { transform: scale(1.05); }
+
+      .fav-btn {
+        position: absolute;
+        top: 0.625rem;
+        right: 0.625rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 9999px;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease, transform 0.12s ease;
+      }
+      .fav-btn:hover { background: rgba(0, 0, 0, 0.78); }
+      .fav-btn:active { transform: scale(0.9); }
+      .fav-btn.is-fav { color: var(--rose); }
+      .fav-btn.is-fav svg { fill: currentColor; animation: pop 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+
+      .card-overlay {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        padding: 0.75rem;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.45), transparent);
+        pointer-events: none;
+      }
+      .card-meta {
+        margin: 0;
+        font-size: 0.6875rem;
+        font-weight: 500;
+        color: #e4e4e7;
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .card-title {
+        margin: 0.125rem 0 0;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: #fff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Empty State */
+      .empty-state {
+        padding: 4rem 1rem;
+        text-align: center;
+      }
+      .empty-icon {
+        width: 4rem;
+        height: 4rem;
+        margin: 0 auto 1rem;
+        border-radius: 1rem;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        color: #a1a1aa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .empty-state h2 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-strong);
+      }
+      .empty-state p {
+        margin: 0.25rem auto 0;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        max-width: 20rem;
+      }
+
+      /* Admin Panel */
+      .admin-layout {
+        max-width: 64rem;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        align-items: start;
+      }
+      @media (min-width: 1024px) {
+        .admin-layout { grid-template-columns: 7fr 5fr; }
+      }
+      .panel-card {
+        border-radius: 1rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        padding: 1.25rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+      @media (min-width: 640px) { .panel-card { padding: 1.5rem; } }
+      .panel-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+      }
+      .owner-tag {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--emerald);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .form-stack { display: flex; flex-direction: column; gap: 1rem; }
+      .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .field-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-soft);
+        margin-bottom: 0.375rem;
+      }
+      .field-row-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.375rem;
+      }
+      .link-btn {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent-text);
+      }
+      .link-btn:hover { text-decoration: underline; }
+      .field-input, .field-select {
+        width: 100%;
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+        border-radius: 0.75rem;
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .field-input:focus, .field-select:focus {
+        outline: none;
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35);
+      }
+      .ratio-btn {
+        padding: 0.625rem;
+        min-height: 2.75rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border);
+        background: var(--bg-input);
+        color: var(--text-soft);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        transition: all 0.15s ease;
+      }
+      .ratio-btn.active {
+        border-color: #8b5cf6;
+        background: var(--accent-soft);
+        color: var(--accent-text);
+      }
+      .form-actions {
+        padding-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .btn-primary {
+        flex: 1;
+        min-height: 2.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(90deg, #7c3aed, #c026d3);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.875rem;
+        box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+        transition: filter 0.15s ease, transform 0.1s ease;
+      }
+      .btn-primary:hover { filter: brightness(1.08); }
+      .btn-primary:active { transform: scale(0.99); }
+      .btn-secondary {
+        min-height: 2.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        color: var(--text-soft);
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .btn-secondary:hover { filter: brightness(0.96); }
+
+      .preview-stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-input);
+        border-radius: 0.75rem;
+        padding: 1rem;
+      }
+      .preview-frame {
+        position: relative;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--border);
+      }
+      .preview-frame.portrait { aspect-ratio: 9 / 16; width: 11rem; }
+      .preview-frame.landscape { aspect-ratio: 16 / 9; width: 100%; }
+      .preview-frame canvas, .preview-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .custom-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .custom-item {
+        padding: 0.625rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .custom-item:last-child { border-bottom: none; padding-bottom: 0; }
+      .custom-thumb {
+        width: 2.5rem;
+        height: 3.5rem;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+      }
+      .custom-thumb canvas, .custom-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .delete-btn {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 0.5rem;
+        color: #a1a1aa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .delete-btn:hover { color: var(--rose); background: rgba(244, 63, 94, 0.12); }
+
+      /* Bottom Navigation Bar — Fixed z-index + safe-area padding-bottom */
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        isolation: isolate;
+        background: var(--bg-nav);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid var(--border-subtle);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-shadow: var(--nav-shadow);
+      }
+      .bottom-nav-inner {
+        max-width: 28rem;
+        margin: 0 auto;
+        height: 4rem;
+        padding: 0 0.5rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+      }
+      .nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0.375rem 0;
+        border-radius: 0.75rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        transition: color 0.15s ease;
+      }
+      .nav-btn:hover { color: var(--text-strong); }
+      .nav-btn.active { color: var(--accent-text); font-weight: 700; }
+      .nav-btn.active[data-tab="favorites"] svg { fill: currentColor; }
+      .nav-icon-wrap { position: relative; display: flex; margin-bottom: 0.125rem; }
+      .nav-badge {
+        position: absolute;
+        top: -0.375rem;
+        right: -0.625rem;
+        min-width: 1rem;
+        height: 1rem;
+        padding: 0 0.25rem;
+        border-radius: 9999px;
+        background: var(--rose);
+        color: #fff;
+        font-size: 0.625rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+      .nav-label { font-size: 0.6875rem; white-space: nowrap; }
+
+      /* Fullscreen Preview Modal (above bottom nav) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+      }
+      @media (min-width: 640px) { .modal-backdrop { padding: 1.5rem; } }
+      .modal-backdrop.hidden { display: none; }
+
+      .modal-top {
+        max-width: 56rem;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        z-index: 2;
+      }
+      .modal-icon-btn {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.75rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, transform 0.1s ease;
+      }
+      .modal-icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+      .modal-icon-btn:active { transform: scale(0.95); }
+      .modal-icon-btn.is-fav { color: var(--rose); }
+      .modal-icon-btn.is-fav svg { fill: currentColor; animation: pop 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+
+      .lock-toggle-btn {
+        padding: 0 1rem;
+        min-height: 2.75rem;
+        border-radius: 0.75rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+      }
+      .lock-toggle-btn:hover { background: rgba(255, 255, 255, 0.2); }
+      .lock-toggle-btn.active {
+        background: rgba(124, 58, 237, 0.92);
+        border-color: rgba(167, 139, 250, 0.5);
+      }
+
+      .modal-stage {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 1rem 0;
+        overflow: hidden;
+      }
+      .modal-frame {
+        position: relative;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        background: #18181b;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-frame.portrait { aspect-ratio: 9 / 16; height: 64vh; max-width: 100%; }
+      .modal-frame.landscape { aspect-ratio: 16 / 9; width: 100%; max-width: 48rem; max-height: 64vh; }
+      .modal-frame canvas, .modal-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .lock-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent, rgba(0, 0, 0, 0.55));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2rem 1.5rem;
+        color: #fff;
+        pointer-events: none;
+        user-select: none;
+      }
+      .lock-overlay.hidden { display: none; }
+      .lock-clock {
+        font-size: 3rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+      }
+      @media (min-width: 640px) { .lock-clock { font-size: 3.75rem; } }
+      .lock-bottom {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 0.5rem;
+      }
+      .lock-pill-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 9999px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lock-bar { width: 6rem; height: 0.25rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.72); }
+
+      .modal-footer {
+        max-width: 56rem;
+        width: 100%;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 1rem;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        z-index: 2;
+      }
+      @media (min-width: 640px) { .modal-footer { flex-direction: row; } }
+      .download-btn {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(90deg, #7c3aed, #c026d3, #f59e0b);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.875rem;
+        box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) { .download-btn { width: auto; } }
+      .download-btn:hover { filter: brightness(1.08); }
+      .download-btn:disabled { opacity: 0.7; cursor: wait; }
+
+      /* Toast (above modal and bottom nav) */
+      .toast {
+        position: fixed;
+        top: calc(4.5rem + env(safe-area-inset-top, 0px));
+        left: 50%;
+        transform: translate(-50%, -0.5rem);
+        z-index: 80;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      .toast-inner {
+        padding: 0.625rem 1rem;
+        border-radius: 0.75rem;
+        background: var(--toast-bg);
+        color: var(--toast-text);
+        border: 1px solid var(--toast-border);
+        font-size: 0.75rem;
+        font-weight: 600;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+      }
+      .toast-inner svg { color: var(--toast-icon); }
+
+      .hidden { display: none !important; }
+
+      @keyframes pop {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.25); }
+        100% { transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fav-btn.is-fav svg, .modal-icon-btn.is-fav svg { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="header-inner">
+          <button type="button" id="brandBtn" class="brand-btn" aria-label="4kwallpaperzone Home">
+            <span class="brand-logo" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </span>
+            <span class="brand-name">4kwallpaperzone</span>
+          </button>
+
+          <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch theme"></button>
+        </div>
+      </header>
+
+      <div id="filtersWrap" class="filters-wrap">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="text"
+            class="search-input"
+            placeholder="ওয়ালপেপার খুঁজুন... (যেমন: AMOLED, Cyber, Anime, Car)"
+            aria-label="Search wallpapers"
+          />
+          <button type="button" id="searchClear" class="search-clear hidden" aria-label="Clear search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="categoriesBar" class="categories" role="tablist" aria-label="Wallpaper categories"></div>
+      </div>
+
+      <main id="mainContent" class="main-content"></main>
+
+      <!-- Fullscreen Preview Modal -->
+      <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Wallpaper preview">
+        <div class="modal-top" id="modalTop">
+          <button type="button" id="modalCloseBtn" class="modal-icon-btn" aria-label="Close preview">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+
+          <button type="button" id="lockToggleBtn" class="lock-toggle-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span id="lockToggleLabel">লক স্ক্রিন প্রিভিউ • Lock Screen</span>
+          </button>
+
+          <button type="button" id="modalFavBtn" class="modal-icon-btn" aria-label="Toggle favorite">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-stage" id="modalStage">
+          <div id="modalFrame" class="modal-frame portrait">
+            <div id="modalMedia"></div>
+            <div id="lockOverlay" class="lock-overlay hidden">
+              <div style="text-align:center;margin-top:0.5rem;">
+                <div style="font-size:0.6875rem;opacity:0.9;margin-bottom:0.35rem;font-weight:500;">4kwallpaperzone</div>
+                <div id="lockClockTime" class="lock-clock">12:00</div>
+                <div id="lockClockDate" style="font-size:0.8125rem;opacity:0.92;margin-top:0.25rem;"></div>
+              </div>
+              <div class="lock-bottom">
+                <div class="lock-pill-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12v4z"></path>
+                    <line x1="6" y1="6" x2="18" y2="6"></line>
+                  </svg>
+                </div>
+                <div class="lock-bar"></div>
+                <div class="lock-pill-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer" id="modalFooter">
+          <div style="min-width:0;text-align:center;">
+            <h2 id="modalTitle" style="margin:0;color:#fff;font-size:0.95rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></h2>
+            <p id="modalMeta" style="margin:0.15rem 0 0;color:#d4d4d8;font-size:0.75rem;font-variant-numeric:tabular-nums;"></p>
+          </div>
+          <button type="button" id="downloadBtn" class="download-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="downloadBtnText">ডাউনলোড 4K • Download PNG</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div id="toast" class="toast" role="status" aria-live="polite">
+        <div class="toast-inner">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span id="toastText"></span>
+        </div>
+      </div>
+
+      <!-- Fixed Bottom Navigation Bar -->
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <div class="bottom-nav-inner">
+          <button type="button" class="nav-btn active" data-tab="home" aria-current="page">
+            <span class="nav-icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </span>
+            <span class="nav-label">হোম • Home</span>
+          </button>
+
+          <button type="button" class="nav-btn" data-tab="favorites">
+            <span class="nav-icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span id="favBadge" class="nav-badge hidden">0</span>
+            </span>
+            <span class="nav-label">পছন্দ • Favorites</span>
+          </button>
+
+          <button type="button" class="nav-btn" data-tab="admin">
+            <span class="nav-icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </span>
+            <span class="nav-label">আপলোড • Admin</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <script>
+      (function () {
+        const STORAGE_KEYS = {
+          WALLPAPERS: '4kwz_wallpapers_v1',
+          FAVORITES: '4kwz_favorites_v1',
+          THEME: '4kwz_theme_v1',
+        };
+
+        const CATEGORIES = [
+          { id: 'All', label: 'সব • All' },
+          { id: 'Gaming', label: 'গেমিং • Gaming' },
+          { id: 'AMOLED', label: 'অ্যামোলেড • AMOLED' },
+          { id: 'Aesthetic', label: 'নান্দনিক • Aesthetic' },
+          { id: 'Anime', label: 'অ্যানিমে • Anime' },
+          { id: 'Cars', label: 'গাড়ি • Cars' },
+          { id: 'Nature', label: 'প্রকৃতি • Nature' },
+        ];
+
+        const THEME_PALETTES = {
+          'cyber-neon': { id: 'cyber-neon', label: 'Cyberpunk Neon (Violet & Cyan)', bg1: '#090218', bg2: '#1b0938', c1: '#8b5cf6', c2: '#06b6d4', c3: '#ec4899' },
+          'amoled-obsidian': { id: 'amoled-obsidian', label: 'AMOLED Obsidian Gold (Pure Black & Gold)', bg1: '#000000', bg2: '#050505', c1: '#f59e0b', c2: '#27272a', c3: '#fbbf24' },
+          'sunset-vapor': { id: 'sunset-vapor', label: 'Aesthetic Sunset (Coral & Purple)', bg1: '#1a0b2e', bg2: '#3b1245', c1: '#f97316', c2: '#ec4899', c3: '#8b5cf6' },
+          'emerald-aurora': { id: 'emerald-aurora', label: 'Northern Aurora (Emerald & Teal)', bg1: '#021314', bg2: '#06282a', c1: '#10b981', c2: '#14b8a6', c3: '#38bdf8' },
+          'crimson-speed': { id: 'crimson-speed', label: 'Crimson Velocity (Red & Carbon)', bg1: '#0a0a0c', bg2: '#1f070b', c1: '#ef4444', c2: '#f97316', c3: '#52525b' },
+          'sakura-dream': { id: 'sakura-dream', label: 'Anime Sakura Glow (Pink & Indigo)', bg1: '#140c24', bg2: '#291540', c1: '#f472b6', c2: '#c084fc', c3: '#60a5fa' },
+        };
+
+        const DEFAULT_WALLPAPERS = [
+          { id: 'wp-1', title: 'Cyberpunk Phantom Grid', category: 'Gaming', resolution: '4K', ratio: '9:16', theme: 'cyber-neon', seed: 101 },
+          { id: 'wp-2', title: 'Pure Black Eclipse Gold', category: 'AMOLED', resolution: 'UHD', ratio: '9:16', theme: 'amoled-obsidian', seed: 202 },
+          { id: 'wp-3', title: 'Vaporwave Horizon Dusk', category: 'Aesthetic', resolution: '4K', ratio: '9:16', theme: 'sunset-vapor', seed: 303 },
+          { id: 'wp-4', title: 'Tokyo Sakura Moonlight', category: 'Anime', resolution: '4K', ratio: '9:16', theme: 'sakura-dream', seed: 404 },
+          { id: 'wp-5', title: 'Apex Carbon Hypercar', category: 'Cars', resolution: 'UHD', ratio: '16:9', theme: 'crimson-speed', seed: 505 },
+          { id: 'wp-6', title: 'Nordic Emerald Aurora', category: 'Nature', resolution: '4K', ratio: '9:16', theme: 'emerald-aurora', seed: 606 },
+          { id: 'wp-7', title: 'Obsidian Void Waves', category: 'AMOLED', resolution: '4K', ratio: '9:16', theme: 'amoled-obsidian', seed: 707 },
+          { id: 'wp-8', title: 'Neon Mecha Overdrive', category: 'Gaming', resolution: '8K', ratio: '16:9', theme: 'cyber-neon', seed: 808 },
+        ];
+
+        function loadJson(key, fallback) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) return fallback;
+            const parsed = JSON.parse(raw);
+            return parsed;
+          } catch {
+            return fallback;
+          }
+        }
+
+        function saveJson(key, val) {
+          try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+        }
+
+        let state = {
+          wallpapers: (() => {
+            const v = loadJson(STORAGE_KEYS.WALLPAPERS, null);
+            return Array.isArray(v) && v.length > 0 ? v : DEFAULT_WALLPAPERS.slice();
+          })(),
+          favorites: (() => {
+            const v = loadJson(STORAGE_KEYS.FAVORITES, null);
+            return Array.isArray(v) ? v : ['wp-2'];
+          })(),
+          theme: (() => {
+            try { return localStorage.getItem(STORAGE_KEYS.THEME) === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
+          })(),
+          activeCategory: 'All',
+          searchQuery: '',
+          activeTab: 'home',
+          selectedId: null,
+          lockScreenMode: false,
+          isDownloading: false,
+          adminForm: {
+            title: '',
+            category: 'Gaming',
+            resolution: '4K',
+            ratio: '9:16',
+            theme: 'cyber-neon',
+            imageUrl: '',
+            seed: Math.floor(Math.random() * 9000) + 1000,
+          },
+        };
+
+        let toastTimer = null;
+        let clockTimer = null;
+
+        const el = {
+          brandBtn: document.getElementById('brandBtn'),
+          themeBtn: document.getElementById('themeBtn'),
+          filtersWrap: document.getElementById('filtersWrap'),
+          searchInput: document.getElementById('searchInput'),
+          searchClear: document.getElementById('searchClear'),
+          categoriesBar: document.getElementById('categoriesBar'),
+          mainContent: document.getElementById('mainContent'),
+          favBadge: document.getElementById('favBadge'),
+          toast: document.getElementById('toast'),
+          toastText: document.getElementById('toastText'),
+          previewModal: document.getElementById('previewModal'),
+          modalTop: document.getElementById('modalTop'),
+          modalStage: document.getElementById('modalStage'),
+          modalFooter: document.getElementById('modalFooter'),
+          modalCloseBtn: document.getElementById('modalCloseBtn'),
+          lockToggleBtn: document.getElementById('lockToggleBtn'),
+          lockToggleLabel: document.getElementById('lockToggleLabel'),
+          modalFavBtn: document.getElementById('modalFavBtn'),
+          modalFrame: document.getElementById('modalFrame'),
+          modalMedia: document.getElementById('modalMedia'),
+          lockOverlay: document.getElementById('lockOverlay'),
+          lockClockTime: document.getElementById('lockClockTime'),
+          lockClockDate: document.getElementById('lockClockDate'),
+          modalTitle: document.getElementById('modalTitle'),
+          modalMeta: document.getElementById('modalMeta'),
+          downloadBtn: document.getElementById('downloadBtn'),
+          downloadBtnText: document.getElementById('downloadBtnText'),
+        };
+
+        function showToast(msg) {
+          el.toastText.textContent = msg;
+          el.toast.classList.add('show');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2400);
+        }
+
+        function drawProceduralWallpaper(canvas, wp, width, height) {
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          canvas.width = width;
+          canvas.height = height;
+
+          const pal = THEME_PALETTES[wp.theme] || THEME_PALETTES['cyber-neon'];
+          let s = wp.seed || 123;
+          const rand = () => {
+            s = (s * 9301 + 49297) % 233280;
+            return s / 233280;
+          };
+
+          const baseGrad = ctx.createLinearGradient(0, 0, width, height);
+          baseGrad.addColorStop(0, pal.bg1);
+          baseGrad.addColorStop(1, pal.bg2);
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          const orbColors = [pal.c1, pal.c2, pal.c3];
+          for (let i = 0; i < 4; i++) {
+            const ox = width * (0.15 + rand() * 0.7);
+            const oy = height * (0.15 + rand() * 0.7);
+            const r = Math.min(width, height) * (0.35 + rand() * 0.35);
+            const radGrad = ctx.createRadialGradient(ox, oy, 0, ox, oy, r);
+            radGrad.addColorStop(0, orbColors[i % orbColors.length] + (wp.theme === 'amoled-obsidian' ? '66' : 'aa'));
+            radGrad.addColorStop(1, 'transparent');
+            ctx.fillStyle = radGrad;
+            ctx.beginPath();
+            ctx.arc(ox, oy, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          ctx.save();
+          if (wp.category === 'AMOLED' || wp.theme === 'amoled-obsidian') {
+            const cx = width * 0.5;
+            const cy = height * 0.46;
+            const radius = Math.min(width, height) * 0.26;
+            ctx.strokeStyle = pal.c1;
+            ctx.lineWidth = Math.max(2, width * 0.008);
+            ctx.shadowColor = pal.c1;
+            ctx.shadowBlur = width * 0.05;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(cx + radius * 0.08, cy - radius * 0.06, radius * 0.92, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (wp.category === 'Gaming' || wp.category === 'Cars') {
+            ctx.strokeStyle = pal.c2 + '55';
+            ctx.lineWidth = Math.max(1.5, width * 0.003);
+            const step = height / 14;
+            for (let y = height * 0.45; y < height; y += step) {
+              ctx.beginPath();
+              ctx.moveTo(0, y);
+              ctx.lineTo(width, y - step * 1.4);
+              ctx.stroke();
+            }
+            ctx.strokeStyle = pal.c1;
+            ctx.lineWidth = Math.max(2, width * 0.006);
+            const size = Math.min(width, height) * 0.22;
+            ctx.translate(width / 2, height * 0.45);
+            ctx.rotate(Math.PI / 4);
+            ctx.strokeRect(-size / 2, -size / 2, size, size);
+          } else {
+            for (let w = 0; w < 3; w++) {
+              ctx.fillStyle = orbColors[w % 3] + '26';
+              ctx.beginPath();
+              ctx.moveTo(0, height);
+              const baseY = height * (0.55 + w * 0.12);
+              ctx.lineTo(0, baseY);
+              ctx.bezierCurveTo(
+                width * 0.35, baseY - height * 0.12,
+                width * 0.65, baseY + height * 0.12,
+                width, baseY - height * 0.04
+              );
+              ctx.lineTo(width, height);
+              ctx.closePath();
+              ctx.fill();
+            }
+            ctx.fillStyle = '#ffffffcc';
+            for (let p = 0; p < 38; p++) {
+              const px = rand() * width;
+              const py = rand() * height * 0.7;
+              const pr = Math.max(1, rand() * width * 0.0028);
+              ctx.beginPath();
+              ctx.arc(px, py, pr, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+
+        function createMediaElement(wp, width, height) {
+          if (wp.imageUrl && /^https?:\/\//i.test(wp.imageUrl)) {
+            const img = document.createElement('img');
+            img.src = wp.imageUrl;
+            img.alt = wp.title || 'Wallpaper';
+            img.loading = 'lazy';
+            img.referrerPolicy = 'no-referrer';
+            img.onerror = function () {
+              const canvas = document.createElement('canvas');
+              canvas.setAttribute('aria-label', wp.title || 'Wallpaper');
+              drawProceduralWallpaper(canvas, wp, width, height);
+              img.replaceWith(canvas);
+            };
+            return img;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.setAttribute('aria-label', wp.title || 'Wallpaper');
+          drawProceduralWallpaper(canvas, wp, width, height);
+          return canvas;
+        }
+
+        function heartSvg() {
+          const ns = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(ns, 'svg');
+          svg.setAttribute('width', '16');
+          svg.setAttribute('height', '16');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2.2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          const p = document.createElementNS(ns, 'path');
+          p.setAttribute('d', 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z');
+          svg.appendChild(p);
+          return svg;
+        }
+
+        function applyTheme() {
+          const isDark = state.theme === 'dark';
+          document.documentElement.classList.toggle('dark', isDark);
+          try { localStorage.setItem(STORAGE_KEYS.THEME, state.theme); } catch {}
+          el.themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          el.themeBtn.innerHTML = isDark
+            ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
+            : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+        }
+
+        function updateClock() {
+          const now = new Date();
+          const hrs = String(now.getHours()).padStart(2, '0');
+          const mins = String(now.getMinutes()).padStart(2, '0');
+          el.lockClockTime.textContent = hrs + ':' + mins;
+          try {
+            el.lockClockDate.textContent = new Intl.DateTimeFormat('bn-BD', {
+              weekday: 'long', day: 'numeric', month: 'long',
+            }).format(now);
+          } catch {
+            el.lockClockDate.textContent = now.toDateString();
+          }
+        }
+
+        function toggleFavorite(id) {
+          const exists = state.favorites.includes(id);
+          if (exists) {
+            state.favorites = state.favorites.filter((x) => x !== id);
+            showToast('ফেভারিট থেকে সরানো হয়েছে');
+          } else {
+            state.favorites = state.favorites.concat(id);
+            showToast('ফেভারিটে সেভ হয়েছে');
+          }
+          saveJson(STORAGE_KEYS.FAVORITES, state.favorites);
+          renderNav();
+          renderMain();
+          if (state.selectedId === id) {
+            el.modalFavBtn.classList.toggle('is-fav', state.favorites.includes(id));
+          }
+        }
+
+        function renderNav() {
+          const count = state.favorites.length;
+          el.favBadge.textContent = String(count);
+          el.favBadge.classList.toggle('hidden', count === 0);
+          document.querySelectorAll('.nav-btn').forEach((btn) => {
+            const active = btn.getAttribute('data-tab') === state.activeTab;
+            btn.classList.toggle('active', active);
+            if (active) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+          });
+          el.filtersWrap.classList.toggle('hidden', state.activeTab === 'admin');
+        }
+
+        function renderCategories() {
+          el.categoriesBar.innerHTML = '';
+          CATEGORIES.forEach((cat) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', String(state.activeCategory === cat.id));
+            btn.className = 'cat-btn' + (state.activeCategory === cat.id ? ' active' : '');
+            btn.textContent = cat.label;
+            btn.onclick = () => {
+              state.activeCategory = cat.id;
+              renderCategories();
+              renderMain();
+            };
+            el.categoriesBar.appendChild(btn);
+          });
+        }
+
+        function renderGallery() {
+          const isFavTab = state.activeTab === 'favorites';
+          const q = state.searchQuery.trim().toLowerCase();
+          const filtered = state.wallpapers.filter((wp) => {
+            if (isFavTab && !state.favorites.includes(wp.id)) return false;
+            if (state.activeCategory !== 'All' && wp.category !== state.activeCategory) return false;
+            if (q) {
+              return (
+                wp.title.toLowerCase().includes(q) ||
+                wp.category.toLowerCase().includes(q) ||
+                wp.resolution.toLowerCase().includes(q)
+              );
+            }
+            return true;
+          });
+
+          const head = document.createElement('div');
+          head.className = 'section-head';
+          const hLeft = document.createElement('div');
+          const h1 = document.createElement('h1');
+          h1.className = 'section-title';
+          h1.textContent = isFavTab ? 'আপনার পছন্দের তালিকা • Favorites' : 'ট্রেন্ডিং 4K ওয়ালপেপার • Trending';
+          const sub = document.createElement('p');
+          sub.className = 'section-sub';
+          sub.textContent = isFavTab ? 'সেভ করা 4K ওয়ালপেপারসমূহ' : 'হাই-রেজোলিউশন প্রিভিউ দেখতে ট্যাপ করুন';
+          hLeft.append(h1, sub);
+          const countEl = document.createElement('span');
+          countEl.className = 'count-label';
+          countEl.textContent = filtered.length + ' টি';
+          head.append(hLeft, countEl);
+          el.mainContent.appendChild(head);
+
+          if (filtered.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            empty.innerHTML =
+              '<div class="empty-icon">' +
+              (isFavTab
+                ? '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>'
+                : '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="8" x2="14" y2="14"></line><line x1="14" y1="8" x2="8" y2="14"></line></svg>') +
+              '</div>';
+            const eh = document.createElement('h2');
+            eh.textContent = isFavTab ? 'এখনো কোনো ফেভারিট নেই' : 'কোনো ওয়ালপেপার পাওয়া যায়নি';
+            const ep = document.createElement('p');
+            ep.textContent = isFavTab
+              ? 'যেকোনো ওয়ালপেপারের হার্ট আইকনে ট্যাপ করে এখানে সেভ করুন।'
+              : 'অন্য কোনো ক্যাটাগরি বা কীওয়ার্ড দিয়ে আবার চেষ্টা করুন।';
+            empty.append(eh, ep);
+            el.mainContent.appendChild(empty);
+            return;
+          }
+
+          const grid = document.createElement('section');
+          grid.className = 'wallpaper-grid';
+
+          filtered.forEach((wp) => {
+            const isFav = state.favorites.includes(wp.id);
+            const card = document.createElement('article');
+            card.className = 'wp-card';
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', 'Preview ' + wp.title);
+            card.onclick = () => openModal(wp.id);
+            card.onkeydown = (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(wp.id);
+              }
+            };
+
+            card.appendChild(createMediaElement(wp, 360, 600));
+
+            const favBtn = document.createElement('button');
+            favBtn.type = 'button';
+            favBtn.className = 'fav-btn' + (isFav ? ' is-fav' : '');
+            favBtn.setAttribute('aria-label', isFav ? 'Remove from favorites' : 'Add to favorites');
+            favBtn.appendChild(heartSvg());
+            favBtn.onclick = (e) => {
+              e.stopPropagation();
+              toggleFavorite(wp.id);
+            };
+            card.appendChild(favBtn);
+
+            const overlay = document.createElement('div');
+            overlay.className = 'card-overlay';
+            const meta = document.createElement('p');
+            meta.className = 'card-meta';
+            meta.textContent = wp.category + ' · ' + wp.resolution;
+            const title = document.createElement('h3');
+            title.className = 'card-title';
+            title.textContent = wp.title;
+            overlay.append(meta, title);
+            card.appendChild(overlay);
+
+            grid.appendChild(card);
+          });
+
+          el.mainContent.appendChild(grid);
+        }
+
+        function renderAdmin() {
+          const f = state.adminForm;
+          const wrap = document.createElement('section');
+          wrap.className = 'admin-layout';
+
+          const formCard = document.createElement('div');
+          formCard.className = 'panel-card';
+          formCard.innerHTML =
+            '<div class="panel-head">' +
+              '<div>' +
+                '<h1 class="section-title">নতুন ওয়ালপেপার আপলোড • Admin</h1>' +
+                '<p class="section-sub">গ্যালারিতে নতুন 4K ওয়ালপেপার যোগ করুন (লোকাল স্টোরেজে সেভ থাকবে)</p>' +
+              '</div>' +
+              '<span class="owner-tag">Owner Panel</span>' +
+            '</div>';
+
+          const form = document.createElement('form');
+          form.className = 'form-stack';
+
+          const catOpts = [
+            ['Gaming', 'Gaming • গেমিং'],
+            ['AMOLED', 'AMOLED • অ্যামোলেড'],
+            ['Aesthetic', 'Aesthetic • নান্দনিক'],
+            ['Anime', 'Anime • অ্যানিমে'],
+            ['Cars', 'Cars • গাড়ি'],
+            ['Nature', 'Nature • প্রকৃতি'],
+          ].map(([v, l]) => '<option value="' + v + '"' + (f.category === v ? ' selected' : '') + '>' + l + '</option>').join('');
+
+          const themeOpts = Object.values(THEME_PALETTES)
+            .map((t) => '<option value="' + t.id + '"' + (f.theme === t.id ? ' selected' : '') + '>' + t.label + '</option>')
+            .join('');
+
+          form.innerHTML =
+            '<div>' +
+              '<label class="field-label" for="admTitle">ওয়ালপেপারের নাম (Title) *</label>' +
+              '<input id="admTitle" class="field-input" type="text" required placeholder="যেমন: Cyber Samurai Neon 4K" />' +
+            '</div>' +
+            '<div class="form-grid-2">' +
+              '<div>' +
+                '<label class="field-label" for="admCategory">ক্যাটাগরি (Category)</label>' +
+                '<select id="admCategory" class="field-select">' + catOpts + '</select>' +
+              '</div>' +
+              '<div>' +
+                '<label class="field-label" for="admRes">রেজোলিউশন (Resolution)</label>' +
+                '<select id="admRes" class="field-select">' +
+                  '<option value="4K"' + (f.resolution === '4K' ? ' selected' : '') + '>4K Ultra HD</option>' +
+                  '<option value="UHD"' + (f.resolution === 'UHD' ? ' selected' : '') + '>UHD 2160p</option>' +
+                  '<option value="8K"' + (f.resolution === '8K' ? ' selected' : '') + '>8K Pro</option>' +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<span class="field-label">রেশিও (Aspect Ratio)</span>' +
+              '<div class="form-grid-2">' +
+                '<button type="button" id="ratio916" class="ratio-btn' + (f.ratio === '9:16' ? ' active' : '') + '">9:16 Mobile (2160×3840)</button>' +
+                '<button type="button" id="ratio169" class="ratio-btn' + (f.ratio === '16:9' ? ' active' : '') + '">16:9 Desktop (3840×2160)</button>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="field-row-head">' +
+                '<label class="field-label" style="margin:0;" for="admTheme">কালার থিম / আর্ট স্টাইল (Procedural 4K Art)</label>' +
+                '<button type="button" id="randSeedBtn" class="link-btn">নতুন প্যাটার্ন • Randomize</button>' +
+              '</div>' +
+              '<select id="admTheme" class="field-select">' + themeOpts + '</select>' +
+            '</div>' +
+            '<div>' +
+              '<label class="field-label" for="admUrl">ইমেজ URL (ঐচ্ছিক - খালি রাখলে 4K আর্ট তৈরি হবে)</label>' +
+              '<input id="admUrl" class="field-input" type="url" placeholder="https://example.com/wallpaper.jpg" />' +
+            '</div>' +
+            '<div class="form-actions">' +
+              '<button type="submit" class="btn-primary">+ গ্যালারিতে যোগ করুন (Publish)</button>' +
+              '<button type="button" id="resetBtn" class="btn-secondary">রিসেট</button>' +
+            '</div>';
+
+          formCard.appendChild(form);
+          wrap.appendChild(formCard);
+
+          const rightCol = document.createElement('div');
+          rightCol.style.display = 'flex';
+          rightCol.style.flexDirection = 'column';
+          rightCol.style.gap = '1.25rem';
+
+          const previewCard = document.createElement('div');
+          previewCard.className = 'panel-card';
+          const pLabel = document.createElement('p');
+          pLabel.className = 'field-label';
+          pLabel.textContent = 'লাইভ প্রিভিউ • Live Preview';
+          const stage = document.createElement('div');
+          stage.className = 'preview-stage';
+          const frame = document.createElement('div');
+          frame.className = 'preview-frame ' + (f.ratio === '16:9' ? 'landscape' : 'portrait');
+          stage.appendChild(frame);
+          previewCard.append(pLabel, stage);
+          rightCol.appendChild(previewCard);
+
+          function updatePreview() {
+            frame.className = 'preview-frame ' + (f.ratio === '16:9' ? 'landscape' : 'portrait');
+            frame.innerHTML = '';
+            frame.appendChild(createMediaElement({
+              title: f.title || 'Preview',
+              category: f.category,
+              theme: f.theme,
+              seed: f.seed,
+              imageUrl: f.imageUrl.trim() || undefined,
+            }, f.ratio === '16:9' ? 640 : 360, f.ratio === '16:9' ? 360 : 640));
+
+            const ov = document.createElement('div');
+            ov.className = 'card-overlay';
+            const pm = document.createElement('p');
+            pm.className = 'card-meta';
+            pm.style.fontSize = '0.625rem';
+            pm.textContent = f.category + ' · ' + f.resolution;
+            const pt = document.createElement('p');
+            pt.className = 'card-title';
+            pt.style.fontSize = '0.75rem';
+            pt.textContent = f.title.trim() || 'Untitled Wallpaper';
+            ov.append(pm, pt);
+            frame.appendChild(ov);
+          }
+
+          const customWps = state.wallpapers.filter((wp) => wp.isCustom);
+          if (customWps.length > 0) {
+            const listCard = document.createElement('div');
+            listCard.className = 'panel-card';
+            const lh = document.createElement('h2');
+            lh.style.cssText = 'margin:0 0 0.75rem;font-size:0.875rem;font-weight:700;color:var(--text-strong);';
+            lh.textContent = 'আপনার আপলোড (' + customWps.length + ' টি)';
+            const ul = document.createElement('ul');
+            ul.className = 'custom-list';
+            customWps.forEach((wp) => {
+              const li = document.createElement('li');
+              li.className = 'custom-item';
+              const left = document.createElement('div');
+              left.style.cssText = 'display:flex;align-items:center;gap:0.75rem;min-width:0;';
+              const th = document.createElement('div');
+              th.className = 'custom-thumb';
+              th.appendChild(createMediaElement(wp, 80, 112));
+              const info = document.createElement('div');
+              info.style.minWidth = '0';
+              const t = document.createElement('p');
+              t.style.cssText = 'margin:0;font-size:0.75rem;font-weight:600;color:var(--text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+              t.textContent = wp.title;
+              const m = document.createElement('p');
+              m.style.cssText = 'margin:0.1rem 0 0;font-size:0.6875rem;color:var(--text-muted);';
+              m.textContent = wp.category + ' · ' + wp.resolution + ' · ' + wp.ratio;
+              info.append(t, m);
+              left.append(th, info);
+
+              const del = document.createElement('button');
+              del.type = 'button';
+              del.className = 'delete-btn';
+              del.setAttribute('aria-label', 'Delete ' + wp.title);
+              del.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4h6v2"></path></svg>';
+              del.onclick = () => {
+                state.wallpapers = state.wallpapers.filter((x) => x.id !== wp.id);
+                state.favorites = state.favorites.filter((x) => x !== wp.id);
+                saveJson(STORAGE_KEYS.WALLPAPERS, state.wallpapers);
+                saveJson(STORAGE_KEYS.FAVORITES, state.favorites);
+                showToast('ওয়ালপেপার মুছে ফেলা হয়েছে');
+                renderNav();
+                renderMain();
+              };
+
+              li.append(left, del);
+              ul.appendChild(li);
+            });
+            listCard.append(lh, ul);
+            rightCol.appendChild(listCard);
+          }
+
+          wrap.appendChild(rightCol);
+          el.mainContent.appendChild(wrap);
+
+          const admTitle = form.querySelector('#admTitle');
+          const admCategory = form.querySelector('#admCategory');
+          const admRes = form.querySelector('#admRes');
+          const admTheme = form.querySelector('#admTheme');
+          const admUrl = form.querySelector('#admUrl');
+          const r916 = form.querySelector('#ratio916');
+          const r169 = form.querySelector('#ratio169');
+
+          admTitle.value = f.title;
+          admUrl.value = f.imageUrl;
+
+          admTitle.oninput = (e) => { f.title = e.target.value; updatePreview(); };
+          admCategory.onchange = (e) => { f.category = e.target.value; updatePreview(); };
+          admRes.onchange = (e) => { f.resolution = e.target.value; updatePreview(); };
+          admTheme.onchange = (e) => { f.theme = e.target.value; updatePreview(); };
+          admUrl.oninput = (e) => { f.imageUrl = e.target.value; updatePreview(); };
+          r916.onclick = () => { f.ratio = '9:16'; r916.classList.add('active'); r169.classList.remove('active'); updatePreview(); };
+          r169.onclick = () => { f.ratio = '16:9'; r169.classList.add('active'); r916.classList.remove('active'); updatePreview(); };
+          form.querySelector('#randSeedBtn').onclick = () => { f.seed = Math.floor(Math.random() * 9000) + 1000; updatePreview(); };
+          form.querySelector('#resetBtn').onclick = () => {
+            state.wallpapers = DEFAULT_WALLPAPERS.slice();
+            saveJson(STORAGE_KEYS.WALLPAPERS, state.wallpapers);
+            showToast('ডিফল্ট গ্যালারি রিসেট করা হয়েছে');
+            state.activeTab = 'home';
+            state.activeCategory = 'All';
+            state.searchQuery = '';
+            el.searchInput.value = '';
+            el.searchClear.classList.add('hidden');
+            renderAll();
+          };
+
+          form.onsubmit = (e) => {
+            e.preventDefault();
+            const trimmed = f.title.trim();
+            if (!trimmed) return;
+            const newWp = {
+              id: 'wp-' + Date.now(),
+              title: trimmed,
+              category: f.category,
+              resolution: f.resolution,
+              ratio: f.ratio,
+              theme: f.theme,
+              imageUrl: f.imageUrl.trim() || undefined,
+              seed: f.seed,
+              isCustom: true,
+            };
+            state.wallpapers = [newWp].concat(state.wallpapers);
+            saveJson(STORAGE_KEYS.WALLPAPERS, state.wallpapers);
+            f.title = '';
+            f.imageUrl = '';
+            f.seed = Math.floor(Math.random() * 9000) + 1000;
+            showToast('নতুন 4K ওয়ালপেপার যুক্ত হয়েছে!');
+            state.activeTab = 'home';
+            state.activeCategory = 'All';
+            state.searchQuery = '';
+            el.searchInput.value = '';
+            el.searchClear.classList.add('hidden');
+            renderAll();
+          };
+
+          updatePreview();
+        }
+
+        function renderMain() {
+          el.mainContent.innerHTML = '';
+          if (state.activeTab === 'admin') renderAdmin();
+          else renderGallery();
+        }
+
+        function openModal(id) {
+          const wp = state.wallpapers.find((x) => x.id === id);
+          if (!wp) return;
+          state.selectedId = id;
+          state.lockScreenMode = false;
+          const isDesktop = wp.ratio === '16:9';
+
+          el.modalFrame.className = 'modal-frame ' + (isDesktop ? 'landscape' : 'portrait');
+          el.modalMedia.innerHTML = '';
+          el.modalMedia.style.cssText = 'width:100%;height:100%;';
+          el.modalMedia.appendChild(createMediaElement(wp, isDesktop ? 1280 : 720, isDesktop ? 720 : 1280));
+          el.modalTitle.textContent = wp.title;
+          el.modalMeta.textContent =
+            wp.category + ' · ' + wp.resolution + ' · ' +
+            (isDesktop ? '3840 × 2160 px (16:9 Desktop)' : '2160 × 3840 px (9:16 Mobile)');
+          el.modalFavBtn.classList.toggle('is-fav', state.favorites.includes(wp.id));
+          el.lockOverlay.classList.add('hidden');
+          el.lockToggleBtn.classList.remove('active');
+          el.lockToggleLabel.textContent = 'লক স্ক্রিন প্রিভিউ • Lock Screen';
+          el.previewModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+
+          updateClock();
+          if (clockTimer) clearInterval(clockTimer);
+          clockTimer = setInterval(updateClock, 15000);
+        }
+
+        function closeModal() {
+          state.selectedId = null;
+          el.previewModal.classList.add('hidden');
+          document.body.style.overflow = '';
+          if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+        }
+
+        async function download4K(wp) {
+          const isDesktop = wp.ratio === '16:9';
+          const targetW = isDesktop ? 3840 : 2160;
+          const targetH = isDesktop ? 2160 : 3840;
+          const slug = wp.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'wallpaper';
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          let drewExternal = false;
+
+          if (wp.imageUrl && /^https?:\/\//i.test(wp.imageUrl)) {
+            try {
+              const img = await new Promise((resolve, reject) => {
+                const i = new Image();
+                i.crossOrigin = 'anonymous';
+                i.onload = () => resolve(i);
+                i.onerror = () => reject(new Error('Image load failed'));
+                i.src = wp.imageUrl;
+              });
+              const ctx = canvas.getContext('2d');
+              if (ctx) {
+                const imgR = img.width / img.height;
+                const tgtR = targetW / targetH;
+                let dw = targetW, dh = targetH, ox = 0, oy = 0;
+                if (imgR > tgtR) { dw = targetH * imgR; ox = (targetW - dw) / 2; }
+                else { dh = targetW / imgR; oy = (targetH - dh) / 2; }
+                ctx.drawImage(img, ox, oy, dw, dh);
+                drewExternal = true;
+              }
+            } catch {
+              drewExternal = false;
+            }
+          }
+
+          if (!drewExternal) drawProceduralWallpaper(canvas, wp, targetW, targetH);
+
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.fillStyle = 'rgba(255,255,255,0.28)';
+            ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('4kwallpaperzone', targetW - 48, targetH - 42);
+          }
+
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+          if (!blob) throw new Error('PNG generation failed');
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = '4kwallpaperzone-' + slug + '-4K.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+
+        function renderAll() {
+          applyTheme();
+          renderNav();
+          renderCategories();
+          renderMain();
+        }
+
+        // Event wiring
+        el.brandBtn.onclick = () => {
+          state.activeCategory = 'All';
+          state.searchQuery = '';
+          state.activeTab = 'home';
+          el.searchInput.value = '';
+          el.searchClear.classList.add('hidden');
+          renderAll();
+        };
+
+        el.themeBtn.onclick = () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+        };
+
+        el.searchInput.oninput = (e) => {
+          state.searchQuery = e.target.value;
+          el.searchClear.classList.toggle('hidden', !state.searchQuery);
+          renderMain();
+        };
+
+        el.searchClear.onclick = () => {
+          state.searchQuery = '';
+          el.searchInput.value = '';
+          el.searchClear.classList.add('hidden');
+          renderMain();
+        };
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.onclick = () => {
+            state.activeTab = btn.getAttribute('data-tab');
+            renderNav();
+            renderMain();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          };
+        });
+
+        el.previewModal.onclick = closeModal;
+        el.modalTop.onclick = (e) => e.stopPropagation();
+        el.modalStage.onclick = (e) => e.stopPropagation();
+        el.modalFooter.onclick = (e) => e.stopPropagation();
+        el.modalCloseBtn.onclick = closeModal;
+
+        el.modalFavBtn.onclick = () => {
+          if (state.selectedId) toggleFavorite(state.selectedId);
+        };
+
+        el.lockToggleBtn.onclick = () => {
+          state.lockScreenMode = !state.lockScreenMode;
+          el.lockOverlay.classList.toggle('hidden', !state.lockScreenMode);
+          el.lockToggleBtn.classList.toggle('active', state.lockScreenMode);
+          el.lockToggleLabel.textContent = state.lockScreenMode
+            ? 'প্রিভিউ বন্ধ করুন • Hide Clock'
+            : 'লক স্ক্রিন প্রিভিউ • Lock Screen';
+        };
+
+        el.downloadBtn.onclick = async () => {
+          if (state.isDownloading || !state.selectedId) return;
+          const wp = state.wallpapers.find((x) => x.id === state.selectedId);
+          if (!wp) return;
+          state.isDownloading = true;
+          el.downloadBtn.disabled = true;
+          el.downloadBtnText.textContent = '4K রেন্ডার হচ্ছে...';
+          try {
+            await download4K(wp);
+            showToast('4K PNG ডাউনলোড শুরু হয়েছে!');
+          } catch {
+            showToast('ডাউনলোডে সমস্যা হয়েছে, আবার চেষ্টা করুন');
+          } finally {
+            state.isDownloading = false;
+            el.downloadBtn.disabled = false;
+            el.downloadBtnText.textContent = 'ডাউনলোড 4K • Download PNG';
+          }
+        };
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && state.selectedId) closeModal();
+        });
+
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>
