@@ -149,12 +149,11 @@ const APP_HTML = `<!doctype html>
       .wp-card canvas, .wp-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .fav-btn { position: absolute; top: 0.625rem; right: 0.625rem; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: rgba(0, 0, 0, 0.5); color: #fff; display: flex; align-items: center; justify-content: center; }
       .fav-btn.is-fav { color: var(--rose); }
-      .fav-btn.is-fav svg { fill: currentColor; }
       .card-overlay { position: absolute; inset-inline: 0; bottom: 0; padding: 0.75rem; background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.45), transparent); pointer-events: none; }
       .card-meta { margin: 0; font-size: 0.6875rem; color: #e4e4e7; }
       .card-title { margin: 0.125rem 0 0; font-size: 0.8125rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .empty-state { padding: 4rem 1rem; text-align: center; }
-      .admin-layout { max-width: 64rem; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+      .admin-layout { max-width: 64rem; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
       @media (min-width: 1024px) { .admin-layout { grid-template-columns: 7fr 5fr; } }
       .panel-card { border-radius: 1rem; background: var(--bg-surface); border: 1px solid var(--border); padding: 1.25rem; }
       .panel-head { display: flex; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; }
@@ -190,13 +189,13 @@ const APP_HTML = `<!doctype html>
       .nav-icon-wrap { position: relative; display: flex; margin-bottom: 0.125rem; }
       .nav-badge { position: absolute; top: -0.375rem; right: -0.625rem; min-width: 1rem; height: 1rem; padding: 0 0.25rem; border-radius: 9999px; background: var(--rose); color: #fff; font-size: 0.625rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
       .nav-label { font-size: 0.6875rem; white-space: nowrap; }
-      .modal-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(24px); display: flex; flex-direction: column; justify-content: space-between; padding: 1rem; }
+      .modal-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(24px); display: flex; flex-direction: column; justify-content: space-between; padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); }
       .modal-backdrop.hidden { display: none; }
       .modal-top { max-width: 56rem; width: 100%; margin: 0 auto; display: flex; justify-content: space-between; gap: 0.75rem; }
       .modal-icon-btn { width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; background: rgba(255, 255, 255, 0.1); color: #fff; display: flex; align-items: center; justify-content: center; }
       .modal-icon-btn.is-fav { color: var(--rose); }
-      .modal-icon-btn.is-fav svg { fill: currentColor; }
       .lock-toggle-btn { padding: 0 1rem; min-height: 2.75rem; border-radius: 0.75rem; background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; }
+      .lock-toggle-btn.active { background: rgba(124, 58, 237, 0.92); }
       .modal-stage { flex: 1; display: flex; align-items: center; justify-content: center; margin: 1rem 0; overflow: hidden; }
       .modal-frame { position: relative; border-radius: 1.5rem; overflow: hidden; background: #18181b; border: 1px solid rgba(255, 255, 255, 0.15); }
       .modal-frame.portrait { aspect-ratio: 9 / 16; height: 64vh; max-width: 100%; }
@@ -208,7 +207,7 @@ const APP_HTML = `<!doctype html>
       .modal-footer { max-width: 56rem; width: 100%; margin: 0 auto; background: rgba(255, 255, 255, 0.1); border-radius: 1rem; padding: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
       @media (min-width: 640px) { .modal-footer { flex-direction: row; justify-content: space-between; } }
       .download-btn { min-height: 2.75rem; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background: linear-gradient(90deg, #7c3aed, #c026d3, #f59e0b); color: #fff; font-weight: 700; font-size: 0.875rem; }
-      .toast { position: fixed; top: 4.5rem; left: 50%; transform: translate(-50%, -0.5rem); z-index: 80; pointer-events: none; opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease; }
+      .toast { position: fixed; top: calc(4.5rem + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, -0.5rem); z-index: 80; pointer-events: none; opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease; }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
       .toast-inner { padding: 0.625rem 1rem; border-radius: 0.75rem; background: var(--toast-bg); color: var(--toast-text); font-size: 0.75rem; font-weight: 600; }
       .hidden { display: none !important; }
@@ -244,7 +243,7 @@ const APP_HTML = `<!doctype html>
           <div id="modalFrame" class="modal-frame portrait">
             <div id="modalMedia"></div>
             <div id="lockOverlay" class="lock-overlay hidden">
-              <div style="text-align:center;"><div id="lockClockTime" class="lock-clock">12:00</div><div id="lockClockDate"></div></div>
+              <div style="text-align:center;"><div id="lockClockTime" class="lock-clock">12:00</div><div id="lockClockDate" style="font-size:0.8125rem;opacity:0.92;margin-top:0.25rem;"></div></div>
               <div></div>
             </div>
           </div>
@@ -293,12 +292,12 @@ const APP_HTML = `<!doctype html>
           { id: "Aesthetic", label: "নান্দনিক • Aesthetic" }, { id: "Anime", label: "অ্যানিমে • Anime" }, { id: "Cars", label: "গাড়ি • Cars" }, { id: "Nature", label: "প্রকৃতি • Nature" },
         ];
         const THEME_PALETTES = {
-          "cyber-neon": { bg1: "#090218", bg2: "#1b0938", c1: "#8b5cf6", c2: "#06b6d4", c3: "#ec4899" },
-          "amoled-obsidian": { bg1: "#000000", bg2: "#050505", c1: "#f59e0b", c2: "#27272a", c3: "#fbbf24" },
-          "sunset-vapor": { bg1: "#1a0b2e", bg2: "#3b1245", c1: "#f97316", c2: "#ec4899", c3: "#8b5cf6" },
-          "emerald-aurora": { bg1: "#021314", bg2: "#06282a", c1: "#10b981", c2: "#14b8a6", c3: "#38bdf8" },
-          "crimson-speed": { bg1: "#0a0a0c", bg2: "#1f070b", c1: "#ef4444", c2: "#f97316", c3: "#52525b" },
-          "sakura-dream": { bg1: "#140c24", bg2: "#291540", c1: "#f472b6", c2: "#c084fc", c3: "#60a5fa" },
+          "cyber-neon": { label: "Cyberpunk Neon", bg1: "#090218", bg2: "#1b0938", c1: "#8b5cf6", c2: "#06b6d4", c3: "#ec4899" },
+          "amoled-obsidian": { label: "AMOLED Obsidian Gold", bg1: "#000000", bg2: "#050505", c1: "#f59e0b", c2: "#27272a", c3: "#fbbf24" },
+          "sunset-vapor": { label: "Aesthetic Sunset", bg1: "#1a0b2e", bg2: "#3b1245", c1: "#f97316", c2: "#ec4899", c3: "#8b5cf6" },
+          "emerald-aurora": { label: "Northern Aurora", bg1: "#021314", bg2: "#06282a", c1: "#10b981", c2: "#14b8a6", c3: "#38bdf8" },
+          "crimson-speed": { label: "Crimson Velocity", bg1: "#0a0a0c", bg2: "#1f070b", c1: "#ef4444", c2: "#f97316", c3: "#52525b" },
+          "sakura-dream": { label: "Anime Sakura Glow", bg1: "#140c24", bg2: "#291540", c1: "#f472b6", c2: "#c084fc", c3: "#60a5fa" },
         };
         const DEFAULT_WALLPAPERS = [
           { id: "wp-1", title: "Cyberpunk Phantom Grid", category: "Gaming", resolution: "4K", ratio: "9:16", theme: "cyber-neon", seed: 101 },
@@ -311,6 +310,32 @@ const APP_HTML = `<!doctype html>
         const loadJson = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
         const saveJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
         const isValidSrc = (s) => typeof s === "string" && (/^https?:\/\//i.test(s) || /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(s));
+        let pickedImageData = "";
+        let pickedImageName = "";
+
+        function compressImageFile(file, maxWidth = 1280, quality = 0.82) {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const img = new Image();
+              img.onload = () => {
+                const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
+                canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
+                const ctx = canvas.getContext("2d");
+                if (!ctx) return reject(new Error("Canvas unavailable"));
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/jpeg", quality));
+              };
+              img.onerror = reject;
+              img.src = reader.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+        }
+
         let state = {
           wallpapers: (() => { const v = loadJson(STORAGE_KEYS.WALLPAPERS, null); return Array.isArray(v) && v.length ? v : DEFAULT_WALLPAPERS.slice(); })(),
           favorites: (() => { const v = loadJson(STORAGE_KEYS.FAVORITES, null); return Array.isArray(v) ? v : ["wp-2"]; })(),
@@ -330,27 +355,53 @@ const APP_HTML = `<!doctype html>
           downloadBtn: document.getElementById("downloadBtn"), downloadBtnText: document.getElementById("downloadBtnText"),
           bottomNavInner: document.getElementById("bottomNavInner"), adminNavBtn: document.getElementById("adminNavBtn"),
         };
-        let toastTimer = null;
+        let toastTimer = null, clockTimer = null;
         const showToast = (m) => { el.toastText.textContent = m; el.toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2200); };
+
         function drawProcedural(canvas, wp, w, h) {
           const ctx = canvas.getContext("2d"); if (!ctx) return;
           canvas.width = w; canvas.height = h;
           const pal = THEME_PALETTES[wp.theme] || THEME_PALETTES["cyber-neon"];
+          let s = wp.seed || 123;
+          const rand = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
           const g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, pal.bg1); g.addColorStop(1, pal.bg2);
           ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-          const rg = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.42, Math.min(w, h) * 0.45);
-          rg.addColorStop(0, pal.c1 + "aa"); rg.addColorStop(1, "transparent");
-          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(w * 0.5, h * 0.42, Math.min(w, h) * 0.45, 0, Math.PI * 2); ctx.fill();
+          ctx.save(); ctx.globalCompositeOperation = "screen";
+          const cols = [pal.c1, pal.c2, pal.c3];
+          for (let i = 0; i < 4; i++) {
+            const ox = w * (0.15 + rand() * 0.7), oy = h * (0.15 + rand() * 0.7), r = Math.min(w, h) * (0.35 + rand() * 0.35);
+            const rg = ctx.createRadialGradient(ox, oy, 0, ox, oy, r);
+            rg.addColorStop(0, cols[i % cols.length] + "aa"); rg.addColorStop(1, "transparent");
+            ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(ox, oy, r, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
         }
         function makeMedia(wp, w, h) {
-          if (isValidSrc(wp.imageUrl)) { const img = document.createElement("img"); img.src = wp.imageUrl; img.alt = wp.title; img.loading = "lazy"; return img; }
+          if (isValidSrc(wp.imageUrl)) {
+            const img = document.createElement("img"); img.src = wp.imageUrl; img.alt = wp.title; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+            img.onerror = () => { const c = document.createElement("canvas"); drawProcedural(c, wp, w, h); img.replaceWith(c); };
+            return img;
+          }
           const c = document.createElement("canvas"); drawProcedural(c, wp, w, h); return c;
+        }
+        function updateClock() {
+          const now = new Date();
+          el.lockClockTime.textContent = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+          try { el.lockClockDate.textContent = new Intl.DateTimeFormat("bn-BD", { weekday: "long", day: "numeric", month: "long" }).format(now); } catch { el.lockClockDate.textContent = now.toDateString(); }
         }
         function applyTheme() {
           const dark = state.theme === "dark";
           document.documentElement.classList.toggle("dark", dark);
           try { localStorage.setItem(STORAGE_KEYS.THEME, state.theme); } catch {}
           el.themeBtn.textContent = dark ? "☀" : "☾";
+        }
+        function toggleFavorite(id) {
+          const exists = state.favorites.includes(id);
+          state.favorites = exists ? state.favorites.filter((x) => x !== id) : state.favorites.concat(id);
+          showToast(exists ? "ফেভারিট থেকে সরানো হয়েছে" : "ফেভারিটে সেভ হয়েছে");
+          saveJson(STORAGE_KEYS.FAVORITES, state.favorites);
+          renderNav(); renderMain();
+          if (state.selectedId === id) el.modalFavBtn.classList.toggle("is-fav", state.favorites.includes(id));
         }
         function renderNav() {
           if (!isOwnerDevice && state.activeTab === "admin") state.activeTab = "home";
@@ -379,7 +430,7 @@ const APP_HTML = `<!doctype html>
             const card = document.createElement("article"); card.className = "wp-card";
             card.appendChild(makeMedia(wp, 360, 600));
             const fav = document.createElement("button"); fav.type = "button"; fav.className = "fav-btn" + (state.favorites.includes(wp.id) ? " is-fav" : ""); fav.textContent = "♥";
-            fav.onclick = (e) => { e.stopPropagation(); state.favorites = state.favorites.includes(wp.id) ? state.favorites.filter((x) => x !== wp.id) : state.favorites.concat(wp.id); saveJson(STORAGE_KEYS.FAVORITES, state.favorites); renderNav(); renderMain(); };
+            fav.onclick = (e) => { e.stopPropagation(); toggleFavorite(wp.id); };
             card.appendChild(fav);
             const ov = document.createElement("div"); ov.className = "card-overlay"; ov.innerHTML = '<p class="card-meta">' + wp.category + " · " + wp.resolution + '</p><h3 class="card-title">' + wp.title + "</h3>";
             card.appendChild(ov); card.onclick = () => openModal(wp.id); grid.appendChild(card);
@@ -397,30 +448,141 @@ const APP_HTML = `<!doctype html>
             };
             return;
           }
-          el.mainContent.innerHTML = '<div class="panel-card" style="max-width:34rem;margin:0 auto;"><div class="panel-head"><h1 class="section-title">নতুন ওয়ালপেপার • Admin</h1><button type="button" id="lockBtn" class="link-btn">লক করুন</button></div><form id="wpForm" class="form-stack"><input id="wpTitle" class="field-input" required placeholder="Title" /><input id="wpUrl" class="field-input" type="url" placeholder="https://..." /><button class="btn-primary" type="submit">Publish</button></form></div>';
+          const f = state.adminForm;
+          el.mainContent.innerHTML =
+            '<section class="admin-layout"><div class="panel-card"><div class="panel-head"><h1 class="section-title">নতুন ওয়ালপেপার • Admin</h1><button type="button" id="lockBtn" class="link-btn">লক করুন</button></div>' +
+            '<form id="wpForm" class="form-stack">' +
+            '<input id="wpTitle" class="field-input" required placeholder="Title" />' +
+            '<div class="form-grid-2"><select id="wpCat" class="field-select">' + CATEGORIES.slice(1).map((c) => '<option value="' + c.id + '">' + c.label + "</option>").join("") + '</select>' +
+            '<select id="wpRes" class="field-select"><option value="4K">4K</option><option value="UHD">UHD</option><option value="8K">8K</option></select></div>' +
+            '<div class="form-grid-2"><button type="button" id="r916" class="ratio-btn active">9:16 Mobile</button><button type="button" id="r169" class="ratio-btn">16:9 Desktop</button></div>' +
+            '<input id="wpUrl" class="field-input" type="url" placeholder="https://... (ঐচ্ছিক)" />' +
+            '<div><input id="wpFile" class="file-input" type="file" accept="image/*" /><p id="wpFileInfo" class="file-hint">গ্যালারি থেকে ছবি নিলে স্বয়ংক্রিয়ভাবে কম্প্রেস হবে।</p></div>' +
+            '<div class="form-actions"><button class="btn-primary" type="submit">Publish</button><button type="button" id="resetBtn" class="btn-secondary">রিসেট</button></div>' +
+            '</form></div><div class="panel-card"><p class="field-label">লাইভ প্রিভিউ</p><div class="preview-stage"><div id="prevFrame" class="preview-frame portrait"></div></div><div id="customListWrap" style="margin-top:1rem;"></div></div></section>';
+
+          const prevFrame = document.getElementById("prevFrame");
+          const wpTitle = document.getElementById("wpTitle");
+          const wpCat = document.getElementById("wpCat");
+          const wpRes = document.getElementById("wpRes");
+          const wpUrl = document.getElementById("wpUrl");
+          const wpFile = document.getElementById("wpFile");
+          const wpFileInfo = document.getElementById("wpFileInfo");
+          const r916 = document.getElementById("r916");
+          const r169 = document.getElementById("r169");
+
+          function updatePreview() {
+            prevFrame.className = "preview-frame " + (f.ratio === "16:9" ? "landscape" : "portrait");
+            prevFrame.innerHTML = "";
+            prevFrame.appendChild(makeMedia({ title: f.title || "Preview", category: f.category, theme: f.theme, seed: f.seed, imageUrl: f.imageUrl.trim() || pickedImageData || undefined }, f.ratio === "16:9" ? 640 : 360, f.ratio === "16:9" ? 360 : 640));
+          }
+
+          function renderCustomList() {
+            const wrap = document.getElementById("customListWrap");
+            const items = state.wallpapers.filter((x) => x.isCustom);
+            if (!items.length) { wrap.innerHTML = ""; return; }
+            wrap.innerHTML = '<p class="field-label">আপনার আপলোড (' + items.length + ' টি)</p><ul class="custom-list"></ul>';
+            const ul = wrap.querySelector("ul");
+            items.forEach((wp) => {
+              const li = document.createElement("li"); li.className = "custom-item";
+              li.innerHTML = '<span style="font-size:0.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + wp.title + "</span>";
+              const del = document.createElement("button"); del.type = "button"; del.className = "delete-btn"; del.textContent = "🗑";
+              del.onclick = () => {
+                state.wallpapers = state.wallpapers.filter((x) => x.id !== wp.id);
+                state.favorites = state.favorites.filter((x) => x !== wp.id);
+                saveJson(STORAGE_KEYS.WALLPAPERS, state.wallpapers); saveJson(STORAGE_KEYS.FAVORITES, state.favorites);
+                showToast("মুছে ফেলা হয়েছে"); renderNav(); renderMain();
+              };
+              li.appendChild(del); ul.appendChild(li);
+            });
+          }
+
+          wpTitle.oninput = (e) => { f.title = e.target.value; updatePreview(); };
+          wpCat.onchange = (e) => { f.category = e.target.value; updatePreview(); };
+          wpRes.onchange = (e) => { f.resolution = e.target.value; updatePreview(); };
+          wpUrl.oninput = (e) => { f.imageUrl = e.target.value; updatePreview(); };
+          wpFile.onchange = async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) { pickedImageData = ""; pickedImageName = ""; updatePreview(); return; }
+            wpFileInfo.textContent = "ছবি প্রসেস হচ্ছে...";
+            try { pickedImageData = await compressImageFile(file, 1280, 0.82); pickedImageName = file.name; wpFileInfo.textContent = "সিলেক্ট হয়েছে: " + pickedImageName; updatePreview(); }
+            catch { pickedImageData = ""; wpFileInfo.textContent = "ছবি প্রসেস করা যায়নি"; }
+          };
+          r916.onclick = () => { f.ratio = "9:16"; r916.classList.add("active"); r169.classList.remove("active"); updatePreview(); };
+          r169.onclick = () => { f.ratio = "16:9"; r169.classList.add("active"); r916.classList.remove("active"); updatePreview(); };
           document.getElementById("lockBtn").onclick = () => { isAdminUnlocked = false; sessionStorage.removeItem(ADMIN_AUTH_KEY); renderMain(); };
+          document.getElementById("resetBtn").onclick = () => {
+            state.wallpapers = DEFAULT_WALLPAPERS.slice(); saveJson(STORAGE_KEYS.WALLPAPERS, state.wallpapers);
+            pickedImageData = ""; pickedImageName = ""; showToast("ডিফল্ট গ্যালারি রিসেট হয়েছে"); state.activeTab = "home"; renderAll();
+          };
           document.getElementById("wpForm").onsubmit = (e) => {
             e.preventDefault();
-            const title = document.getElementById("wpTitle").value.trim(); if (!title) return;
-            const imageUrl = document.getElementById("wpUrl").value.trim();
-            state.wallpapers = [{ id: "wp-" + Date.now(), title, category: "Gaming", resolution: "4K", ratio: "9:16", theme: "cyber-neon", imageUrl: isValidSrc(imageUrl) ? imageUrl : undefined, seed: Date.now() % 9000, isCustom: true }].concat(state.wallpapers);
-            saveJson(STORAGE_KEYS.WALLPAPERS, state.wallpapers); showToast("যোগ হয়েছে"); state.activeTab = "home"; renderAll();
+            const title = f.title.trim(); if (!title) return;
+            const finalSrc = f.imageUrl.trim() || pickedImageData || "";
+            const next = [{ id: "wp-" + Date.now(), title, category: f.category, resolution: f.resolution, ratio: f.ratio, theme: f.theme, imageUrl: isValidSrc(finalSrc) ? finalSrc : undefined, seed: Date.now() % 9000, isCustom: true }].concat(state.wallpapers);
+            if (!saveJson(STORAGE_KEYS.WALLPAPERS, next)) { showToast("লোকাল স্টোরেজ পূর্ণ!"); return; }
+            state.wallpapers = next; f.title = ""; f.imageUrl = ""; pickedImageData = ""; pickedImageName = "";
+            showToast("যোগ হয়েছে"); state.activeTab = "home"; renderAll();
           };
+          updatePreview(); renderCustomList();
         }
         function renderMain() { if (state.activeTab === "admin") renderAdmin(); else renderGallery(); }
         function openModal(id) {
           const wp = state.wallpapers.find((x) => x.id === id); if (!wp) return;
-          state.selectedId = id; el.modalMedia.innerHTML = ""; el.modalMedia.appendChild(makeMedia(wp, 720, 1280));
+          state.selectedId = id; state.lockScreenMode = false;
+          const isDesktop = wp.ratio === "16:9";
+          el.modalFrame.className = "modal-frame " + (isDesktop ? "landscape" : "portrait");
+          el.modalMedia.innerHTML = ""; el.modalMedia.appendChild(makeMedia(wp, isDesktop ? 1280 : 720, isDesktop ? 720 : 1280));
           el.modalTitle.textContent = wp.title; el.modalMeta.textContent = wp.category + " · " + wp.resolution;
-          el.previewModal.classList.remove("hidden");
+          el.modalFavBtn.classList.toggle("is-fav", state.favorites.includes(wp.id));
+          el.lockOverlay.classList.add("hidden"); el.lockToggleBtn.classList.remove("active");
+          el.previewModal.classList.remove("hidden"); updateClock();
+          clearInterval(clockTimer); clockTimer = setInterval(updateClock, 15000);
+        }
+        async function download4K(wp) {
+          const isDesktop = wp.ratio === "16:9", targetW = isDesktop ? 3840 : 2160, targetH = isDesktop ? 2160 : 3840;
+          const slug = wp.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "wallpaper";
+          const canvas = document.createElement("canvas"); canvas.width = targetW; canvas.height = targetH;
+          let drewExternal = false;
+          if (isValidSrc(wp.imageUrl)) {
+            try {
+              const img = await new Promise((resolve, reject) => { const i = new Image(); if (/^https?:\/\//i.test(wp.imageUrl)) i.crossOrigin = "anonymous"; i.onload = () => resolve(i); i.onerror = reject; i.src = wp.imageUrl; });
+              const ctx = canvas.getContext("2d");
+              if (ctx) {
+                const imgR = img.width / img.height, tgtR = targetW / targetH;
+                let dw = targetW, dh = targetH, ox = 0, oy = 0;
+                if (imgR > tgtR) { dw = targetH * imgR; ox = (targetW - dw) / 2; } else { dh = targetW / imgR; oy = (targetH - dh) / 2; }
+                ctx.drawImage(img, ox, oy, dw, dh); drewExternal = true;
+              }
+            } catch { drewExternal = false; }
+          }
+          if (!drewExternal) drawProcedural(canvas, wp, targetW, targetH);
+          const ctx = canvas.getContext("2d");
+          if (ctx) { ctx.fillStyle = "rgba(255,255,255,0.28)"; ctx.font = "600 28px sans-serif"; ctx.textAlign = "right"; ctx.fillText("4kwallpaperzone", targetW - 48, targetH - 42); }
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+          if (!blob) throw new Error("PNG failed");
+          const url = URL.createObjectURL(blob), a = document.createElement("a");
+          a.href = url; a.download = "4kwallpaperzone-" + slug + "-4K.png";
+          document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
         }
         function renderAll() { applyTheme(); renderNav(); renderCats(); renderMain(); }
-        el.brandBtn.onclick = () => { state.activeTab = "home"; state.activeCategory = "All"; renderAll(); };
+        el.brandBtn.onclick = () => { state.activeTab = "home"; state.activeCategory = "All"; state.searchQuery = ""; el.searchInput.value = ""; renderAll(); };
         el.themeBtn.onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); };
-        el.searchInput.oninput = (e) => { state.searchQuery = e.target.value; renderMain(); };
+        el.searchInput.oninput = (e) => { state.searchQuery = e.target.value; el.searchClear.classList.toggle("hidden", !state.searchQuery); renderMain(); };
+        el.searchClear.onclick = () => { state.searchQuery = ""; el.searchInput.value = ""; el.searchClear.classList.add("hidden"); renderMain(); };
         document.querySelectorAll(".nav-btn").forEach((b) => { b.onclick = () => { state.activeTab = b.dataset.tab; renderNav(); renderMain(); }; });
-        el.modalCloseBtn.onclick = () => { state.selectedId = null; el.previewModal.classList.add("hidden"); };
-        el.downloadBtn.onclick = () => showToast("4K ডাউনলোড শুরু হয়েছে");
+        el.previewModal.onclick = () => { state.selectedId = null; el.previewModal.classList.add("hidden"); clearInterval(clockTimer); };
+        el.modalTop.onclick = (e) => e.stopPropagation(); el.modalStage.onclick = (e) => e.stopPropagation(); el.modalFooter.onclick = (e) => e.stopPropagation();
+        el.modalCloseBtn.onclick = () => { state.selectedId = null; el.previewModal.classList.add("hidden"); clearInterval(clockTimer); };
+        el.modalFavBtn.onclick = () => { if (state.selectedId) toggleFavorite(state.selectedId); };
+        el.lockToggleBtn.onclick = () => { state.lockScreenMode = !state.lockScreenMode; el.lockOverlay.classList.toggle("hidden", !state.lockScreenMode); el.lockToggleBtn.classList.toggle("active", state.lockScreenMode); };
+        el.downloadBtn.onclick = async () => {
+          if (state.isDownloading || !state.selectedId) return;
+          const wp = state.wallpapers.find((x) => x.id === state.selectedId); if (!wp) return;
+          state.isDownloading = true; el.downloadBtn.disabled = true; el.downloadBtnText.textContent = "4K রেন্ডার হচ্ছে...";
+          try { await download4K(wp); showToast("4K PNG ডাউনলোড শুরু হয়েছে!"); } catch { showToast("ডাউনলোডে সমস্যা হয়েছে"); }
+          finally { state.isDownloading = false; el.downloadBtn.disabled = false; el.downloadBtnText.textContent = "ডাউনলোড 4K • Download PNG"; }
+        };
         renderAll();
       })();
     </script>
