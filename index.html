@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#09090b" />
     <link rel="manifest" href="/manifest.json" />
     <title>4kwallpaperzone — Ultra HD &amp; 4K Wallpapers</title>
-    <meta name="description" content="Ultra HD & 4K bilingual wallpaper gallery with procedural 4K art rendering, lock screen preview, favorites, and custom uploads." />
+    <meta name="description" content="Ultra HD & 4K bilingual wallpaper gallery with procedural 4K art rendering, live wallpapers, lock screen preview, favorites, and custom uploads." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -60,7 +60,8 @@
       .wallpaper-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
       @media (min-width: 768px) { .wallpaper-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
       .wp-card { position: relative; aspect-ratio: 9 / 15; border-radius: 1rem; overflow: hidden; background: var(--bg-muted); border: 1px solid var(--border-subtle); cursor: pointer; }
-      .wp-card canvas, .wp-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .wp-card canvas, .wp-card img, .wp-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .live-badge { position: absolute; top: 0.625rem; left: 0.625rem; padding: 0.2rem 0.5rem; border-radius: 9999px; background: rgba(124, 58, 237, 0.9); color: #fff; font-size: 0.625rem; font-weight: 800; letter-spacing: 0.04em; }
       .fav-btn { position: absolute; top: 0.625rem; right: 0.625rem; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: rgba(0, 0, 0, 0.5); color: #fff; display: flex; align-items: center; justify-content: center; }
       .fav-btn.is-fav { color: var(--rose); }
       .card-overlay { position: absolute; inset-inline: 0; bottom: 0; padding: 0.75rem; background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.45), transparent); pointer-events: none; }
@@ -88,7 +89,7 @@
       .preview-frame { position: relative; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--border); }
       .preview-frame.portrait { aspect-ratio: 9 / 16; width: 11rem; }
       .preview-frame.landscape { aspect-ratio: 16 / 9; width: 100%; }
-      .preview-frame canvas, .preview-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .preview-frame canvas, .preview-frame img, .preview-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
       .custom-list { list-style: none; margin: 0; padding: 0; }
       .custom-item { padding: 0.625rem 0; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--border-subtle); }
       .delete-btn { width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; color: #a1a1aa; display: flex; align-items: center; justify-content: center; }
@@ -111,13 +112,13 @@
       .modal-frame { position: relative; border-radius: 1.5rem; overflow: hidden; background: #18181b; border: 1px solid rgba(255, 255, 255, 0.15); }
       .modal-frame.portrait { aspect-ratio: 9 / 16; height: 64vh; max-width: 100%; }
       .modal-frame.landscape { aspect-ratio: 16 / 9; width: 100%; max-width: 48rem; max-height: 64vh; }
-      .modal-frame canvas, .modal-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .modal-frame canvas, .modal-frame img, .modal-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
       .lock-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent, rgba(0, 0, 0, 0.55)); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 2rem 1.5rem; color: #fff; pointer-events: none; }
       .lock-overlay.hidden { display: none; }
       .lock-clock { font-size: 3rem; font-weight: 800; }
       .modal-footer { max-width: 56rem; width: 100%; margin: 0 auto; background: rgba(255, 255, 255, 0.1); border-radius: 1rem; padding: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
       @media (min-width: 640px) { .modal-footer { flex-direction: row; justify-content: space-between; } }
-      .download-btn { min-height: 2.75rem; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background: linear-gradient(90deg, #7c3aed, #c026d3, #f59e0b); color: #fff; font-weight: 700; font-size: 0.875rem; }
+      .download-btn { min-height: 2.75rem; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background: linear-gradient(90deg, #7c3aed, #c026d3, #f59e0b); color: #fff; font-weight: 700; font-size: 0.875rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
       .toast { position: fixed; top: calc(4.5rem + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, -0.5rem); z-index: 80; pointer-events: none; opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease; }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
       .toast-inner { padding: 0.625rem 1rem; border-radius: 0.75rem; background: var(--toast-bg); color: var(--toast-text); font-size: 0.75rem; font-weight: 600; }
@@ -138,7 +139,7 @@
       <div id="filtersWrap" class="filters-wrap">
         <div class="search-box">
           <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
-          <input id="searchInput" type="text" class="search-input" placeholder="ওয়ালপেপার খুঁজুন... (যেমন: AMOLED, Cyber, Anime, Car)" />
+          <input id="searchInput" type="text" class="search-input" placeholder="ওয়ালপেপার খুঁজুন... (যেমন: AMOLED, Live, Anime, Car)" />
           <button type="button" id="searchClear" class="search-clear hidden" aria-label="Clear search">✕</button>
         </div>
         <div id="categoriesBar" class="categories" role="tablist"></div>
@@ -199,8 +200,9 @@
         })();
         let isAdminUnlocked = (() => { if (!isOwnerDevice) return false; try { return sessionStorage.getItem(ADMIN_AUTH_KEY) === "1"; } catch { return false; } })();
         const CATEGORIES = [
-          { id: "All", label: "সব • All" }, { id: "Gaming", label: "গেমিং • Gaming" }, { id: "AMOLED", label: "অ্যামোলেড • AMOLED" },
-          { id: "Aesthetic", label: "নান্দনিক • Aesthetic" }, { id: "Anime", label: "অ্যানিমে • Anime" }, { id: "Cars", label: "গাড়ি • Cars" }, { id: "Nature", label: "প্রকৃতি • Nature" },
+          { id: "All", label: "সব • All" }, { id: "Live", label: "লাইভ • Live" }, { id: "Gaming", label: "গেমিং • Gaming" },
+          { id: "AMOLED", label: "অ্যামোলেড • AMOLED" }, { id: "Aesthetic", label: "নান্দনিক • Aesthetic" }, { id: "Anime", label: "অ্যানিমে • Anime" },
+          { id: "Cars", label: "গাড়ি • Cars" }, { id: "Nature", label: "প্রকৃতি • Nature" },
         ];
         const THEME_PALETTES = {
           "cyber-neon": { label: "Cyberpunk Neon", bg1: "#090218", bg2: "#1b0938", c1: "#8b5cf6", c2: "#06b6d4", c3: "#ec4899" },
@@ -211,25 +213,24 @@
           "sakura-dream": { label: "Anime Sakura Glow", bg1: "#140c24", bg2: "#291540", c1: "#f472b6", c2: "#c084fc", c3: "#60a5fa" },
         };
         const DEFAULT_WALLPAPERS = [
-          { id: "wp-1", title: "Cyberpunk Phantom Grid", category: "Gaming", resolution: "4K", ratio: "9:16", theme: "cyber-neon", seed: 101 },
-          { id: "wp-2", title: "Pure Black Eclipse Gold", category: "AMOLED", resolution: "UHD", ratio: "9:16", theme: "amoled-obsidian", seed: 202 },
-          { id: "wp-3", title: "Vaporwave Horizon Dusk", category: "Aesthetic", resolution: "4K", ratio: "9:16", theme: "sunset-vapor", seed: 303 },
-          { id: "wp-4", title: "Tokyo Sakura Moonlight", category: "Anime", resolution: "4K", ratio: "9:16", theme: "sakura-dream", seed: 404 },
-          { id: "wp-5", title: "Apex Carbon Hypercar", category: "Cars", resolution: "UHD", ratio: "16:9", theme: "crimson-speed", seed: 505 },
-          { id: "wp-6", title: "Nordic Emerald Aurora", category: "Nature", resolution: "4K", ratio: "9:16", theme: "emerald-aurora", seed: 606 },
+          { id: "wp-1", title: "Cyberpunk Phantom Grid", category: "Gaming", resolution: "4K", ratio: "9:16", type: "image", theme: "cyber-neon", seed: 101 },
+          { id: "wp-2", title: "Pure Black Eclipse Gold", category: "AMOLED", resolution: "UHD", ratio: "9:16", type: "image", theme: "amoled-obsidian", seed: 202 },
+          { id: "wp-3", title: "Vaporwave Horizon Dusk", category: "Aesthetic", resolution: "4K", ratio: "9:16", type: "image", theme: "sunset-vapor", seed: 303 },
+          { id: "wp-4", title: "Tokyo Sakura Moonlight", category: "Anime", resolution: "4K", ratio: "9:16", type: "image", theme: "sakura-dream", seed: 404 },
+          { id: "wp-5", title: "Apex Carbon Hypercar", category: "Cars", resolution: "UHD", ratio: "16:9", type: "image", theme: "crimson-speed", seed: 505 },
+          { id: "wp-6", title: "Nordic Emerald Aurora", category: "Nature", resolution: "4K", ratio: "9:16", type: "image", theme: "emerald-aurora", seed: 606 },
         ];
         const loadJson = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
         const saveJson = (k, v) => {
-          try {
-            localStorage.setItem(k, JSON.stringify(v));
-            return true;
-          } catch (err) {
-            return false;
-          }
+          try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; }
         };
-        const isValidSrc = (s) => typeof s === "string" && (/^https?:\/\//i.test(s) || /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(s));
+        const isVideoUrl = (s) => typeof s === "string" && (/^blob:/i.test(s) || /^https?:\/\/.+\.(mp4|webm|mov)(\?.*)?$/i.test(s));
+        const isValidSrc = (s) => typeof s === "string" && (/^https?:\/\//i.test(s) || /^blob:/i.test(s) || /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(s));
+
         let pickedImageData = "";
         let pickedImageName = "";
+        let pickedPreviewIsVideo = false;
+        let localVideoPreviewUrl = "";
 
         function compressImageFile(file, maxWidth = 960, quality = 0.72) {
           return new Promise((resolve, reject) => {
@@ -264,7 +265,7 @@
           favorites: (() => { const v = loadJson(STORAGE_KEYS.FAVORITES, null); return Array.isArray(v) ? v : ["wp-2"]; })(),
           theme: (() => { try { return localStorage.getItem(STORAGE_KEYS.THEME) === "light" ? "light" : "dark"; } catch { return "dark"; } })(),
           activeCategory: "All", searchQuery: "", activeTab: "home", selectedId: null, lockScreenMode: false, isDownloading: false,
-          adminForm: { title: "", category: "Gaming", resolution: "4K", ratio: "9:16", theme: "cyber-neon", imageUrl: "", seed: 1234 },
+          adminForm: { title: "", category: "Live", resolution: "4K", ratio: "9:16", type: "auto", theme: "cyber-neon", imageUrl: "", seed: 1234 },
         };
         const el = {
           brandBtn: document.getElementById("brandBtn"), themeBtn: document.getElementById("themeBtn"), filtersWrap: document.getElementById("filtersWrap"),
@@ -279,7 +280,7 @@
           bottomNavInner: document.getElementById("bottomNavInner"), adminNavBtn: document.getElementById("adminNavBtn"),
         };
         let toastTimer = null, clockTimer = null;
-        const showToast = (m) => { el.toastText.textContent = m; el.toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2400); };
+        const showToast = (m) => { el.toastText.textContent = m; el.toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2500); };
 
         function drawProcedural(canvas, wp, w, h) {
           const ctx = canvas.getContext("2d"); if (!ctx) return;
@@ -299,9 +300,22 @@
           }
           ctx.restore();
         }
-        function makeMedia(wp, w, h) {
-          if (isValidSrc(wp.imageUrl)) {
-            const img = document.createElement("img"); img.src = wp.imageUrl; img.alt = wp.title; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+        function makeMedia(wp, w, h, isModal = false) {
+          const src = wp.imageUrl || "";
+          const treatAsVideo = wp.type === "video" || isVideoUrl(src);
+          if (treatAsVideo && isValidSrc(src)) {
+            const vid = document.createElement("video");
+            vid.src = src;
+            vid.autoplay = true;
+            vid.loop = true;
+            vid.muted = true;
+            vid.playsInline = true;
+            vid.preload = isModal ? "auto" : "metadata";
+            vid.onerror = () => { const c = document.createElement("canvas"); drawProcedural(c, wp, w, h); vid.replaceWith(c); };
+            return vid;
+          }
+          if (isValidSrc(src)) {
+            const img = document.createElement("img"); img.src = src; img.alt = wp.title; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
             img.onerror = () => { const c = document.createElement("canvas"); drawProcedural(c, wp, w, h); img.replaceWith(c); };
             return img;
           }
@@ -346,12 +360,16 @@
         }
         function renderGallery() {
           const favOnly = state.activeTab === "favorites", q = state.searchQuery.trim().toLowerCase();
-          const list = state.wallpapers.filter((wp) => (!favOnly || state.favorites.includes(wp.id)) && (state.activeCategory === "All" || wp.category === state.activeCategory) && (!q || wp.title.toLowerCase().includes(q)));
+          const list = state.wallpapers.filter((wp) => (!favOnly || state.favorites.includes(wp.id)) && (state.activeCategory === "All" || wp.category === state.activeCategory || (state.activeCategory === "Live" && wp.type === "video")) && (!q || wp.title.toLowerCase().includes(q)));
           el.mainContent.innerHTML = '<div class="section-head"><div><h1 class="section-title">' + (favOnly ? "পছন্দ • Favorites" : "ট্রেন্ডিং 4K ওয়ালপেপার") + '</h1></div><span class="count-label">' + list.length + ' টি</span></div>';
           const grid = document.createElement("section"); grid.className = "wallpaper-grid";
           list.forEach((wp) => {
             const card = document.createElement("article"); card.className = "wp-card";
-            card.appendChild(makeMedia(wp, 360, 600));
+            card.appendChild(makeMedia(wp, 360, 600, false));
+            if (wp.type === "video" || isVideoUrl(wp.imageUrl)) {
+              const badge = document.createElement("span"); badge.className = "live-badge"; badge.textContent = "LIVE";
+              card.appendChild(badge);
+            }
             const fav = document.createElement("button"); fav.type = "button"; fav.className = "fav-btn" + (state.favorites.includes(wp.id) ? " is-fav" : ""); fav.textContent = "♥";
             fav.onclick = (e) => { e.stopPropagation(); toggleFavorite(wp.id); };
             card.appendChild(fav);
@@ -377,10 +395,10 @@
             '<form id="wpForm" class="form-stack">' +
             '<input id="wpTitle" class="field-input" placeholder="Title (একাধিক ছবি দিলে ফাইলনাম অনুযায়ী হবে)" />' +
             '<div class="form-grid-2"><select id="wpCat" class="field-select">' + CATEGORIES.slice(1).map((c) => '<option value="' + c.id + '">' + c.label + "</option>").join("") + '</select>' +
-            '<select id="wpRes" class="field-select"><option value="4K">4K</option><option value="UHD">UHD</option><option value="8K">8K</option></select></div>' +
+            '<select id="wpRes" class="field-select"><option value="4K">4K</option><option value="UHD">UHD</option><option value="8K">8K</option><option value="Live 4K">Live 4K</option></select></div>' +
             '<div class="form-grid-2"><button type="button" id="r916" class="ratio-btn active">9:16 Mobile</button><button type="button" id="r169" class="ratio-btn">16:9 Desktop</button></div>' +
-            '<input id="wpUrl" class="field-input" type="url" placeholder="https://... (ঐচ্ছিক)" />' +
-            '<div><input id="wpFile" class="file-input" type="file" accept="image/*" multiple /><p id="wpFileInfo" class="file-hint">একসাথে একাধিক ছবি সিলেক্ট করতে পারবেন (স্বয়ংক্রিয়ভাবে কম্প্রেস হবে)।</p></div>' +
+            '<input id="wpUrl" class="field-input" type="url" placeholder="https://... (ছবি বা .mp4 / .webm Live লিংক)" />' +
+            '<div><input id="wpFile" class="file-input" type="file" accept="image/*,video/mp4,video/webm" multiple /><p id="wpFileInfo" class="file-hint">একাধিক ছবি (কম্প্রেস হবে) বা Live ভিডিও প্রিভিউ করতে পারেন। পাবলিশে Live ভিডিওর HTTPS লিংক দিন।</p></div>' +
             '<div class="form-actions"><button id="publishBtn" class="btn-primary" type="submit">Publish</button><button type="button" id="resetBtn" class="btn-secondary">রিসেট</button></div>' +
             '</form></div><div class="panel-card"><p class="field-label">লাইভ প্রিভিউ</p><div class="preview-stage"><div id="prevFrame" class="preview-frame portrait"></div></div><div id="customListWrap" style="margin-top:1rem;"></div></div></section>';
 
@@ -405,7 +423,10 @@
           function updatePreview() {
             prevFrame.className = "preview-frame " + (f.ratio === "16:9" ? "landscape" : "portrait");
             prevFrame.innerHTML = "";
-            prevFrame.appendChild(makeMedia({ title: f.title || pickedImageName || "Preview", category: f.category, theme: f.theme, seed: f.seed, imageUrl: f.imageUrl.trim() || pickedImageData || undefined }, f.ratio === "16:9" ? 640 : 360, f.ratio === "16:9" ? 360 : 640));
+            const urlTrim = f.imageUrl.trim();
+            const activeSrc = urlTrim || (pickedPreviewIsVideo ? localVideoPreviewUrl : pickedImageData) || undefined;
+            const activeType = isVideoUrl(urlTrim) || (pickedPreviewIsVideo && !urlTrim) ? "video" : "image";
+            prevFrame.appendChild(makeMedia({ title: f.title || pickedImageName || "Preview", category: f.category, type: activeType, theme: f.theme, seed: f.seed, imageUrl: activeSrc }, f.ratio === "16:9" ? 640 : 360, f.ratio === "16:9" ? 360 : 640, false));
           }
 
           function renderCustomList() {
@@ -416,7 +437,8 @@
             const ul = wrap.querySelector("ul");
             items.forEach((wp) => {
               const li = document.createElement("li"); li.className = "custom-item";
-              li.innerHTML = '<span style="font-size:0.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + wp.title + "</span>";
+              const tag = wp.type === "video" ? " [LIVE]" : "";
+              li.innerHTML = '<span style="font-size:0.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + wp.title + tag + "</span>";
               const del = document.createElement("button"); del.type = "button"; del.className = "delete-btn"; del.textContent = "🗑";
               del.onclick = () => {
                 const nextWallpapers = state.wallpapers.filter((x) => x.id !== wp.id);
@@ -436,12 +458,24 @@
           wpUrl.oninput = (e) => { f.imageUrl = e.target.value; updatePreview(); };
           wpFile.onchange = async (e) => {
             const files = Array.from((e.target && e.target.files) || []);
-            if (!files.length) { pickedImageData = ""; pickedImageName = ""; wpFileInfo.textContent = "একসাথে একাধিক ছবি সিলেক্ট করতে পারবেন (স্বয়ংক্রিয়ভাবে কম্প্রেস হবে)।"; updatePreview(); return; }
+            if (localVideoPreviewUrl) { URL.revokeObjectURL(localVideoPreviewUrl); localVideoPreviewUrl = ""; }
+            pickedPreviewIsVideo = false;
+            if (!files.length) { pickedImageData = ""; pickedImageName = ""; wpFileInfo.textContent = "একসাথে একাধিক ছবি (কম্প্রেস হবে) বা Live ভিডিও প্রিভিউ করতে পারেন।"; updatePreview(); return; }
+            const first = files[0];
+            if (first.type && first.type.startsWith("video/")) {
+              localVideoPreviewUrl = URL.createObjectURL(first);
+              pickedPreviewIsVideo = true;
+              pickedImageData = "";
+              pickedImageName = first.name;
+              wpFileInfo.textContent = "Live ভিডিও প্রিভিউ: " + first.name + " (পাবলিশে HTTPS .mp4/.webm লিংক দিন)";
+              updatePreview();
+              return;
+            }
             wpFileInfo.textContent = files.length + "টি ছবি প্রিভিউয়ের জন্য প্রসেস হচ্ছে...";
             try {
-              pickedImageData = await compressImageFile(files[0], 960, 0.72);
-              pickedImageName = files[0].name;
-              wpFileInfo.textContent = files.length === 1 ? ("সিলেক্ট হয়েছে: " + files[0].name) : (files.length + " files selected");
+              pickedImageData = await compressImageFile(first, 960, 0.72);
+              pickedImageName = first.name;
+              wpFileInfo.textContent = files.length === 1 ? ("সিলেক্ট হয়েছে: " + first.name) : (files.length + " files selected");
               updatePreview();
             } catch {
               pickedImageData = ""; pickedImageName = "";
@@ -455,7 +489,7 @@
             const defaults = DEFAULT_WALLPAPERS.slice();
             if (!saveJson(STORAGE_KEYS.WALLPAPERS, defaults)) { showToast("রিসেট করা যায়নি"); return; }
             state.wallpapers = defaults;
-            pickedImageData = ""; pickedImageName = ""; f.title = ""; f.imageUrl = "";
+            pickedImageData = ""; pickedImageName = ""; pickedPreviewIsVideo = false; f.title = ""; f.imageUrl = "";
             showToast("ডিফল্ট গ্যালারি রিসেট হয়েছে"); state.activeTab = "home"; renderAll();
           };
           document.getElementById("wpForm").onsubmit = async (e) => {
@@ -464,8 +498,29 @@
             const urlSrc = f.imageUrl.trim();
             const files = Array.from((wpFile && wpFile.files) || []);
 
-            if (!files.length && !manualTitle && !urlSrc) {
-              showToast("Title বা ছবি দিন");
+            if (urlSrc && isVideoUrl(urlSrc)) {
+              const item = {
+                id: "wp-" + Date.now(),
+                title: manualTitle || "Live Wallpaper",
+                category: f.category === "All" ? "Live" : f.category,
+                resolution: f.resolution === "4K" ? "Live 4K" : f.resolution,
+                ratio: f.ratio,
+                type: "video",
+                theme: f.theme,
+                imageUrl: urlSrc,
+                seed: Date.now() % 9000,
+                isCustom: true,
+              };
+              const next = [item].concat(state.wallpapers);
+              if (!saveJson(STORAGE_KEYS.WALLPAPERS, next)) { showToast("লোকাল স্টোরেজ পূর্ণ!"); return; }
+              state.wallpapers = next; f.title = ""; f.imageUrl = ""; pickedPreviewIsVideo = false; wpFile.value = "";
+              showToast("Live Wallpaper যোগ হয়েছে"); state.activeTab = "home"; renderAll();
+              return;
+            }
+
+            const imageFiles = files.filter((file) => !file.type || !file.type.startsWith("video/"));
+            if (!imageFiles.length && !manualTitle && !urlSrc) {
+              showToast("Live ভিডিওর HTTPS লিংক বা ছবি দিন");
               return;
             }
 
@@ -474,17 +529,18 @@
 
             try {
               let itemsToAdd = [];
-              if (files.length > 0) {
-                for (let i = 0; i < files.length; i++) {
-                  const file = files[i];
-                  wpFileInfo.textContent = "কম্প্রেস হচ্ছে (" + (i + 1) + "/" + files.length + "): " + file.name;
+              if (imageFiles.length > 0) {
+                for (let i = 0; i < imageFiles.length; i++) {
+                  const file = imageFiles[i];
+                  wpFileInfo.textContent = "কম্প্রেস হচ্ছে (" + (i + 1) + "/" + imageFiles.length + "): " + file.name;
                   const compressed = await compressImageFile(file, 960, 0.72);
                   itemsToAdd.push({
                     id: "wp-" + Date.now() + "-" + i,
-                    title: files.length === 1 && manualTitle ? manualTitle : cleanTitleFromFilename(file.name, i),
+                    title: imageFiles.length === 1 && manualTitle ? manualTitle : cleanTitleFromFilename(file.name, i),
                     category: f.category,
                     resolution: f.resolution,
                     ratio: f.ratio,
+                    type: "image",
                     theme: f.theme,
                     imageUrl: compressed,
                     seed: (Date.now() + i) % 9000,
@@ -498,6 +554,7 @@
                   category: f.category,
                   resolution: f.resolution,
                   ratio: f.ratio,
+                  type: "image",
                   theme: f.theme,
                   imageUrl: isValidSrc(urlSrc) ? urlSrc : undefined,
                   seed: Date.now() % 9000,
@@ -513,16 +570,11 @@
               }
 
               state.wallpapers = next;
-              f.title = "";
-              f.imageUrl = "";
-              pickedImageData = "";
-              pickedImageName = "";
-              wpFile.value = "";
+              f.title = ""; f.imageUrl = ""; pickedImageData = ""; pickedImageName = ""; pickedPreviewIsVideo = false; wpFile.value = "";
               showToast(itemsToAdd.length + "টি ওয়ালপেপার যোগ হয়েছে");
-              state.activeTab = "home";
-              renderAll();
+              state.activeTab = "home"; renderAll();
             } catch {
-              showToast("ছবি আপলোডে সমস্যা হয়েছে");
+              showToast("আপলোডে সমস্যা হয়েছে");
             } finally {
               publishBtn.disabled = false;
               publishBtn.textContent = "Publish";
@@ -535,9 +587,11 @@
           const wp = state.wallpapers.find((x) => x.id === id); if (!wp) return;
           state.selectedId = id; state.lockScreenMode = false;
           const isDesktop = wp.ratio === "16:9";
+          const isLive = wp.type === "video" || isVideoUrl(wp.imageUrl);
           el.modalFrame.className = "modal-frame " + (isDesktop ? "landscape" : "portrait");
-          el.modalMedia.innerHTML = ""; el.modalMedia.appendChild(makeMedia(wp, isDesktop ? 1280 : 720, isDesktop ? 720 : 1280));
-          el.modalTitle.textContent = wp.title; el.modalMeta.textContent = wp.category + " · " + wp.resolution;
+          el.modalMedia.innerHTML = ""; el.modalMedia.appendChild(makeMedia(wp, isDesktop ? 1280 : 720, isDesktop ? 720 : 1280, true));
+          el.modalTitle.textContent = wp.title; el.modalMeta.textContent = wp.category + " · " + wp.resolution + (isLive ? " · LIVE" : "");
+          el.downloadBtnText.textContent = isLive ? "ভিডিও লিংক • Open Video" : "ডাউনলোড 4K • Download PNG";
           el.modalFavBtn.classList.toggle("is-fav", state.favorites.includes(wp.id));
           el.lockOverlay.classList.add("hidden"); el.lockToggleBtn.classList.remove("active");
           el.previewModal.classList.remove("hidden"); updateClock();
@@ -548,7 +602,7 @@
           const slug = wp.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "wallpaper";
           const canvas = document.createElement("canvas"); canvas.width = targetW; canvas.height = targetH;
           let drewExternal = false;
-          if (isValidSrc(wp.imageUrl)) {
+          if (isValidSrc(wp.imageUrl) && !isVideoUrl(wp.imageUrl)) {
             try {
               const img = await new Promise((resolve, reject) => { const i = new Image(); if (/^https?:\/\//i.test(wp.imageUrl)) i.crossOrigin = "anonymous"; i.onload = () => resolve(i); i.onerror = reject; i.src = wp.imageUrl; });
               const ctx = canvas.getContext("2d");
@@ -583,6 +637,11 @@
         el.downloadBtn.onclick = async () => {
           if (state.isDownloading || !state.selectedId) return;
           const wp = state.wallpapers.find((x) => x.id === state.selectedId); if (!wp) return;
+          if (wp.type === "video" || isVideoUrl(wp.imageUrl)) {
+            if (/^https?:\/\//i.test(wp.imageUrl || "")) window.open(wp.imageUrl, "_blank", "noopener,noreferrer");
+            else showToast("লোকাল ভিডিও লিংক সেভ হয়নি");
+            return;
+          }
           state.isDownloading = true; el.downloadBtn.disabled = true; el.downloadBtnText.textContent = "4K রেন্ডার হচ্ছে...";
           try { await download4K(wp); showToast("4K PNG ডাউনলোড শুরু হয়েছে!"); } catch { showToast("ডাউনলোডে সমস্যা হয়েছে"); }
           finally { state.isDownloading = false; el.downloadBtn.disabled = false; el.downloadBtnText.textContent = "ডাউনলোড 4K • Download PNG"; }
