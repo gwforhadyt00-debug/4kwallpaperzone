@@ -514,7 +514,8 @@
         padding-bottom: env(safe-area-inset-bottom, 0px);
         box-shadow: var(--nav-shadow);
       }
-      .bottom-nav-inner { max-width: 28rem; margin: 0 auto; height: 4rem; padding: 0 0.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; }
+      .bottom-nav-inner { max-width: 28rem; margin: 0 auto; height: 4rem; padding: 0 0.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+      .bottom-nav-inner.owner-mode { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.375rem 0; border-radius: 0.75rem; color: var(--text-muted); font-weight: 500; transition: color 0.15s ease; }
       .nav-btn:hover { color: var(--text-strong); }
       .nav-btn.active { color: var(--accent-text); font-weight: 700; }
@@ -700,7 +701,7 @@
       </div>
 
       <nav class="bottom-nav" aria-label="Primary navigation">
-        <div class="bottom-nav-inner">
+        <div class="bottom-nav-inner" id="bottomNavInner">
           <button type="button" class="nav-btn active" data-tab="home" aria-current="page">
             <span class="nav-icon-wrap">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -721,7 +722,7 @@
             <span class="nav-label">পছন্দ • Favorites</span>
           </button>
 
-          <button type="button" class="nav-btn" data-tab="admin">
+          <button type="button" class="nav-btn hidden" data-tab="admin" id="adminNavBtn">
             <span class="nav-icon-wrap">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -737,10 +738,34 @@
 
     <script>
       (function () {
-        const STORAGE_KEYS = { WALLPAPERS: '4kwz_wallpapers_v1', FAVORITES: '4kwz_favorites_v1', THEME: '4kwz_theme_v1' };
+        const STORAGE_KEYS = { WALLPAPERS: '4kwz_wallpapers_v1', FAVORITES: '4kwz_favorites_v1', THEME: '4kwz_theme_v1', OWNER: '4kwz_owner_mode_v1' };
         const ADMIN_PIN = '131131';
         const ADMIN_AUTH_KEY = '4kwz_admin_unlocked_v1';
+
+        const isOwnerDevice = (() => {
+          try {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('owner') === ADMIN_PIN) {
+              localStorage.setItem(STORAGE_KEYS.OWNER, '1');
+              params.delete('owner');
+              const clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+              window.history.replaceState({}, '', clean);
+              return true;
+            }
+            if (params.get('owner') === 'off') {
+              localStorage.removeItem(STORAGE_KEYS.OWNER);
+              sessionStorage.removeItem(ADMIN_AUTH_KEY);
+              params.delete('owner');
+              const clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+              window.history.replaceState({}, '', clean);
+              return false;
+            }
+            return localStorage.getItem(STORAGE_KEYS.OWNER) === '1';
+          } catch { return false; }
+        })();
+
         let isAdminUnlocked = (() => {
+          if (!isOwnerDevice) return false;
           try { return sessionStorage.getItem(ADMIN_AUTH_KEY) === '1'; } catch { return false; }
         })();
 
@@ -832,6 +857,7 @@
           modalMedia: document.getElementById('modalMedia'), lockOverlay: document.getElementById('lockOverlay'), lockClockTime: document.getElementById('lockClockTime'),
           lockClockDate: document.getElementById('lockClockDate'), modalTitle: document.getElementById('modalTitle'), modalMeta: document.getElementById('modalMeta'),
           downloadBtn: document.getElementById('downloadBtn'), downloadBtnText: document.getElementById('downloadBtnText'),
+          bottomNavInner: document.getElementById('bottomNavInner'), adminNavBtn: document.getElementById('adminNavBtn'),
         };
 
         function showToast(msg) {
@@ -935,6 +961,10 @@
         }
 
         function renderNav() {
+          if (!isOwnerDevice && state.activeTab === 'admin') state.activeTab = 'home';
+          el.adminNavBtn.classList.toggle('hidden', !isOwnerDevice);
+          el.bottomNavInner.classList.toggle('owner-mode', isOwnerDevice);
+
           const count = state.favorites.length;
           el.favBadge.textContent = String(count); el.favBadge.classList.toggle('hidden', count === 0);
           document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -1002,13 +1032,20 @@
         }
 
         function renderAdmin() {
+          if (!isOwnerDevice) {
+            state.activeTab = 'home';
+            renderNav();
+            renderGallery();
+            return;
+          }
+
           if (!isAdminUnlocked) {
             const lockCard = document.createElement('div');
             lockCard.className = 'panel-card';
             lockCard.style.maxWidth = '28rem';
             lockCard.style.margin = '0 auto';
             lockCard.innerHTML =
-              '<div class="panel-head"><div><h1 class="section-title">Admin PIN লক</h1><p class="section-sub">আপলোড প্যানেল খুলতে Owner PIN দিন</p></div><span class="owner-tag">Protected</span></div>' +
+              '<div class="panel-head"><div><h1 class="section-title">Admin PIN লক</h1><p class="section-sub">আপলোড প্যানেল খুলতে Owner PIN দিন</p></div><span class="owner-tag">Owner Only</span></div>' +
               '<form id="pinForm" class="form-stack">' +
                 '<div><label class="field-label" for="admPinInput">PIN কোড</label>' +
                 '<input id="admPinInput" class="field-input" type="password" inputmode="numeric" maxlength="8" required placeholder="••••••" /></div>' +
