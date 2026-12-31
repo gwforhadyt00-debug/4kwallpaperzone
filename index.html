@@ -738,6 +738,12 @@
     <script>
       (function () {
         const STORAGE_KEYS = { WALLPAPERS: '4kwz_wallpapers_v1', FAVORITES: '4kwz_favorites_v1', THEME: '4kwz_theme_v1' };
+        const ADMIN_PIN = '131131';
+        const ADMIN_AUTH_KEY = '4kwz_admin_unlocked_v1';
+        let isAdminUnlocked = (() => {
+          try { return sessionStorage.getItem(ADMIN_AUTH_KEY) === '1'; } catch { return false; }
+        })();
+
         const CATEGORIES = [
           { id: 'All', label: 'সব • All' },
           { id: 'Gaming', label: 'গেমিং • Gaming' },
@@ -996,9 +1002,38 @@
         }
 
         function renderAdmin() {
+          if (!isAdminUnlocked) {
+            const lockCard = document.createElement('div');
+            lockCard.className = 'panel-card';
+            lockCard.style.maxWidth = '28rem';
+            lockCard.style.margin = '0 auto';
+            lockCard.innerHTML =
+              '<div class="panel-head"><div><h1 class="section-title">Admin PIN লক</h1><p class="section-sub">আপলোড প্যানেল খুলতে Owner PIN দিন</p></div><span class="owner-tag">Protected</span></div>' +
+              '<form id="pinForm" class="form-stack">' +
+                '<div><label class="field-label" for="admPinInput">PIN কোড</label>' +
+                '<input id="admPinInput" class="field-input" type="password" inputmode="numeric" maxlength="8" required placeholder="••••••" /></div>' +
+                '<button type="submit" class="btn-primary">আনলক করুন • Unlock</button>' +
+              '</form>';
+            el.mainContent.appendChild(lockCard);
+
+            lockCard.querySelector('#pinForm').onsubmit = (e) => {
+              e.preventDefault();
+              const val = lockCard.querySelector('#admPinInput').value.trim();
+              if (val === ADMIN_PIN) {
+                isAdminUnlocked = true;
+                try { sessionStorage.setItem(ADMIN_AUTH_KEY, '1'); } catch {}
+                showToast('Admin আনলক হয়েছে');
+                renderMain();
+              } else {
+                showToast('ভুল PIN! আবার চেষ্টা করুন');
+              }
+            };
+            return;
+          }
+
           const f = state.adminForm, wrap = document.createElement('section'); wrap.className = 'admin-layout';
           const formCard = document.createElement('div'); formCard.className = 'panel-card';
-          formCard.innerHTML = '<div class="panel-head"><div><h1 class="section-title">নতুন ওয়ালপেপার আপলোড • Admin</h1><p class="section-sub">গ্যালারিতে নতুন 4K ওয়ালপেপার যোগ করুন (লোকাল স্টোরেজে সেভ থাকবে)</p></div><span class="owner-tag">Owner Panel</span></div>';
+          formCard.innerHTML = '<div class="panel-head"><div><h1 class="section-title">নতুন ওয়ালপেপার আপলোড • Admin</h1><p class="section-sub">গ্যালারিতে নতুন 4K ওয়ালপেপার যোগ করুন (লোকাল স্টোরেজে সেভ থাকবে)</p></div><button type="button" id="lockAdminBtn" class="link-btn">লক করুন</button></div>';
 
           const form = document.createElement('form'); form.className = 'form-stack';
           const catOpts = [['Gaming', 'Gaming • গেমিং'], ['AMOLED', 'AMOLED • অ্যামোলেড'], ['Aesthetic', 'Aesthetic • নান্দনিক'], ['Anime', 'Anime • অ্যানিমে'], ['Cars', 'Cars • গাড়ি'], ['Nature', 'Nature • প্রকৃতি']]
@@ -1016,6 +1051,16 @@
             '<div class="form-actions"><button type="submit" class="btn-primary">+ গ্যালারিতে যোগ করুন (Publish)</button><button type="button" id="resetBtn" class="btn-secondary">রিসেট</button></div>';
 
           formCard.appendChild(form); wrap.appendChild(formCard);
+
+          const lockBtn = formCard.querySelector('#lockAdminBtn');
+          if (lockBtn) {
+            lockBtn.onclick = () => {
+              isAdminUnlocked = false;
+              try { sessionStorage.removeItem(ADMIN_AUTH_KEY); } catch {}
+              showToast('Admin লক করা হয়েছে');
+              renderMain();
+            };
+          }
 
           const rightCol = document.createElement('div'); rightCol.style.cssText = 'display:flex;flex-direction:column;gap:1.25rem;';
           const previewCard = document.createElement('div'); previewCard.className = 'panel-card';
